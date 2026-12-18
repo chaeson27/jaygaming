@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS4 Hard Drives | Jay Gaming PH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="section-title"><i class="fa-solid fa-hard-drive neon-text"></i> PS4 Pre-Loaded Hard Drives</h1>
+      <p class="section-subtitle">Select your drive size (320GB – 2TB) and click <strong>Pick Games & Add</strong> to customize your game lineup with our live storage meter!</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2" id="ps4DrivesGrid"></div>
+
+    <div class="card" style="margin-top:2rem;">
+      <h3 style="margin-bottom:0.5rem;"><i class="fa-solid fa-circle-info neon-text"></i> Paano Pumili ng Games?</h3>
+      <p style="color:var(--text-muted);">1. Pick your preferred capacity (320GB, 500GB, 1TB, or 2TB).<br>
+      2. Click <strong>Pick Games & Add</strong> to open the game selector.<br>
+      3. Watch the live GB storage bar as you check titles — or select "No games, empty drive" if you just need storage.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/games.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const data = await loadProductsData();
+      const items = data.products.filter(p => p.category === "ps4-drives");
+      renderProductCards("ps4DrivesGrid", items);
+    });
+  </script>
+</body>
+</html>

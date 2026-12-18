@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Jay Gaming PH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- PASSWORD GATE -->
+  <div class="admin-login-screen" id="adminLoginScreen">
+    <div class="login-box">
+      <i class="fa-solid fa-user-shield neon-text" style="font-size:2.5rem; margin-bottom:0.75rem;"></i>
+      <h2>Jay Gaming Admin</h2>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.35rem;">Visual Editor for Games & Products</p>
+
+      <div class="security-note">
+        <strong>Security Note:</strong> Because this is a static website (no backend server), this password is only a basic deterrent against casual visitors. Never store private customer data here.
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <input type="password" class="input" id="adminPasswordInput" placeholder="Enter admin password (jaygaming2026)" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
+      </form>
+      <a href="index.html" style="display:inline-block; margin-top:1rem; color:var(--text-muted); font-size:0.85rem;">← Back to Store</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="adminDashboard" style="display:none;">
+    <div class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="brand-logo"><i class="fa-solid fa-sliders"></i> JAY GAMING <span class="neon-text">ADMIN</span></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <a href="index.html" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> Live Preview</a>
+          <button type="button" class="btn btn-outline btn-sm" id="resetDraftsBtn" style="border-color:var(--red); color:var(--red);">Reset Drafts</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container" style="padding:1.5rem 0 4rem;">
+      <!-- BIG DOWNLOAD BANNER -->
+      <div class="download-banner">
+        <div>
+          <h3 style="margin-bottom:0.25rem;">Ready to Publish Your Edits?</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Edits are saved automatically for live preview. Download the JSON files below and replace them in your <code>/data/</code> folder.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <button type="button" class="btn btn-primary" id="downloadGamesBtn"><i class="fa-solid fa-download"></i> Download updated games.json</button>
+          <button type="button" class="btn btn-magenta" id="downloadProductsBtn"><i class="fa-solid fa-download"></i> Download updated products.json</button>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="tabGames"><i class="fa-solid fa-gamepad"></i> Games Manager</button>
+        <button class="tab-btn" data-tab="tabProducts"><i class="fa-solid fa-tags"></i> Products & Prices</button>
+        <button class="tab-btn" data-tab="tabRules"><i class="fa-solid fa-hard-drive"></i> Drive Rules</button>
+        <button class="tab-btn" data-tab="tabBulk"><i class="fa-solid fa-file-csv"></i> Bulk CSV Import</button>
+        <button class="tab-btn" data-tab="tabGuide"><i class="fa-solid fa-book"></i> Quick Guide</button>
+      </div>
+
+      <!-- TAB 1: GAMES MANAGER -->
+      <section class="tab-panel active" id="tabGames">
+        <div class="controls-bar">
+          <input type="text" class="input" id="adminGameSearch" placeholder="Search games...">
+          <button type="button" class="btn btn-primary" id="addNewGameBtn"><i class="fa-solid fa-plus"></i> Add Game</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bulkEnableBtn">Bulk Show</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bulkDisableBtn">Bulk Hide</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>✓</th>
+                <th>Cover</th>
+                <th>Title & Tags</th>
+                <th>Genre</th>
+                <th>Size</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminGamesTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCTS MANAGER -->
+      <section class="tab-panel" id="tabProducts">
+        <div id="adminProductsContainer"></div>
+      </section>
+
+      <!-- TAB 3: DRIVE RULES -->
+      <section class="tab-panel" id="tabRules">
+        <p style="color:var(--text-muted); margin-bottom:1rem;">Set maximum capacity and optional max game count per drive size.</p>
+        <div id="adminRulesContainer"></div>
+      </section>
+
+      <!-- TAB 4: BULK CSV IMPORT -->
+      <section class="tab-panel" id="tabBulk">
+        <div class="card">
+          <h3 style="margin-bottom:0.5rem;">Import Games from CSV / Excel</h3>
+          <p style="color:var(--text-muted); margin-bottom:1rem;">
+            In Excel or Google Sheets, use these exact columns in Row 1, then export as <strong>.CSV</strong>:<br>
+            <code>title,genre,sizeGB,cover,description,trailer,available,isNew,isPopular</code>
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <input type="file" id="csvFileInput" accept=".csv" class="input">
+            <button type="button" class="btn btn-primary" id="importCsvBtn"><i class="fa-solid fa-upload"></i> Import CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SHORT GUIDE -->
+      <section class="tab-panel" id="tabGuide">
+        <div class="card">
+          <h3 style="margin-bottom:0.75rem;">How to Update Your Live Website</h3>
+          <ol style="padding-left:1.25rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.6rem;">
+            <li>Edit your prices, stock, or game list using the tabs above.</li>
+            <li>Click <strong>Live Preview</strong> at the top right to see your changes immediately on the storefront.</li>
+            <li>Click <strong>Download updated games.json</strong> and/or <strong>Download updated products.json</strong>.</li>
+            <li>Move the downloaded file(s) into your project's <code>/data/</code> folder, replacing the old ones.</li>
+            <li>Push to GitHub (or drag-and-drop to Netlify) to publish live for all customers!</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT GAME MODAL -->
+  <div class="modal-backdrop" id="adminGameModal">
+    <div class="modal" style="max-width:650px;">
+      <div class="modal-header">
+        <h3 id="gameFormTitle">Add New Game</h3>
+        <button type="button" class="modal-close" id="closeAdminGameModal">&times;</button>
+      </div>
+      <form id="adminGameForm" class="modal-body">
+        <div class="grid-2">
+          <div class="form-group"><label>Game Title *</label><input class="input" id="gfTitle" required></div>
+          <div class="form-group"><label>Genre *</label><input class="input" id="gfGenre" required placeholder="e.g. Open World, Sports"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>File Size (GB) *</label><input class="input" type="number" id="gfSize" required></div>
+          <div class="form-group"><label>Cover Image Path *</label><input class="input" id="gfCover" required placeholder="images/covers/game.jpg"></div>
+        </div>
+        <div class="form-group"><label>YouTube Trailer URL</label><input class="input" id="gfTrailer" placeholder="https://www.youtube.com/watch?v=..."></div>
+        <div class="form-group"><label>Screenshots (comma-separated paths/URLs)</label><input class="input" id="gfScreenshots"></div>
+        <div class="form-group"><label>Description</label><textarea class="textarea" id="gfDesc" rows="2"></textarea></div>
+        <div style="display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:1.2rem;">
+          <label><input type="checkbox" id="gfAvailable" checked> Available (Visible)</label>
+          <label><input type="checkbox" id="gfNew"> Tag: New</label>
+          <label><input type="checkbox" id="gfPopular"> Tag: Popular</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Game</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

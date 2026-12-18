@@ -1,0 +1,243 @@
+[
+  {
+    "id": "g-rdr2",
+    "title": "Red Dead Redemption 2",
+    "cover": "images/games/rdr2-cover.jpg",
+    "description": "Step into the boots of Arthur Morgan in Rockstar's massive open-world Western epic. Unmatched story, hunting, and outlaw action.",
+    "screenshots": [
+      "https://placehold.co/800x450/1a1025/00f3ff?text=RDR2+Screenshot+1",
+      "https://placehold.co/800x450/1a1025/ff007f?text=RDR2+Screenshot+2"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=eaW0tYpxyp0",
+    "genre": "Open World",
+    "sizeGB": 105,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-01-10"
+  },
+  {
+    "id": "g-gow-ragnarok",
+    "title": "God of War Ragnarök",
+    "cover": "https://placehold.co/400x530/0e1a2b/00f3ff?text=GoW+Ragnarok",
+    "description": "Embark on a mythic journey with Kratos and Atreus across the Nine Realms as Fimbulwinter closes in.",
+    "screenshots": [
+      "https://placehold.co/800x450/0e1a2b/00f3ff?text=GoW+Screenshot+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=EE-4GvjKcfs",
+    "genre": "Action-Adventure",
+    "sizeGB": 95,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-02-14"
+  },
+  {
+    "id": "g-gtav",
+    "title": "Grand Theft Auto V",
+    "cover": "https://placehold.co/400x530/142419/00f3ff?text=GTA+V",
+    "description": "Explore Los Santos across three unforgettable protagonists in the ultimate crime sandbox.",
+    "screenshots": [
+      "https://placehold.co/800x450/142419/00f3ff?text=GTA+V+Screenshot+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=QkkoHAzjnUs",
+    "genre": "Open World",
+    "sizeGB": 72,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2025-11-01"
+  },
+  {
+    "id": "g-spiderman-mm",
+    "title": "Spider-Man: Miles Morales",
+    "cover": "https://placehold.co/400x530/260c1a/ff007f?text=Spider-Man+MM",
+    "description": "Master explosive bio-electric venom blasts and web-swing across a snowy New York City.",
+    "screenshots": [
+      "https://placehold.co/800x450/260c1a/ff007f?text=Miles+Morales+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=NTunTURbyUU",
+    "genre": "Action-Adventure",
+    "sizeGB": 52,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-01-22"
+  },
+  {
+    "id": "g-ghost-tsushima",
+    "title": "Ghost of Tsushima: Director's Cut",
+    "cover": "https://placehold.co/400x530/1f1215/ff007f?text=Ghost+of+Tsushima",
+    "description": "Forge a new path as Jin Sakai to liberate Tsushima Island. Includes the Iki Island expansion.",
+    "screenshots": [
+      "https://placehold.co/800x450/1f1215/ff007f?text=Tsushima+Screenshot+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=iqysmS4lxwQ",
+    "genre": "Action-Adventure",
+    "sizeGB": 62,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-03-01"
+  },
+  {
+    "id": "g-elden-ring",
+    "title": "Elden Ring + Shadow of the Erdtree",
+    "cover": "https://placehold.co/400x530/1d190f/00f3ff?text=Elden+Ring",
+    "description": "Rise, Tarnished. Traverse the Lands Between in FromSoftware's Game of the Year dark fantasy RPG.",
+    "screenshots": [
+      "https://placehold.co/800x450/1d190f/00f3ff?text=Elden+Ring+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=E3Huy2cdih0",
+    "genre": "RPG",
+    "sizeGB": 64,
+    "available": true,
+    "isNew": true,
+    "isPopular": true,
+    "addedDate": "2026-09-12"
+  },
+  {
+    "id": "g-nba2k25",
+    "title": "NBA 2K25",
+    "cover": "https://placehold.co/400x530/1f1010/ff007f?text=NBA+2K25",
+    "description": "Dominate the court with updated rosters, MyCAREER, and MyNBA eras. Solid for barkada couch multiplayer!",
+    "screenshots": [
+      "https://placehold.co/800x450/1f1010/ff007f?text=NBA+2K25+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=qx0A921z8mA",
+    "genre": "Sports",
+    "sizeGB": 110,
+    "available": true,
+    "isNew": true,
+    "isPopular": true,
+    "addedDate": "2026-10-05"
+  },
+  {
+    "id": "g-re-village",
+    "title": "Resident Evil Village",
+    "cover": "https://placehold.co/400x530/14141c/9d00ff?text=RE+Village",
+    "description": "Survive a terrifying European village filled with lycans and lords as Ethan Winters searches for his daughter.",
+    "screenshots": [
+      "https://placehold.co/800x450/14141c/9d00ff?text=RE+Village+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=tjfTxFzGh3Q",
+    "genre": "Horror",
+    "sizeGB": 35,
+    "available": true,
+    "isNew": false,
+    "isPopular": false,
+    "addedDate": "2026-04-18"
+  },
+  {
+    "id": "g-sekiro",
+    "title": "Sekiro: Shadows Die Twice",
+    "cover": "https://placehold.co/400x530/241612/ff007f?text=Sekiro",
+    "description": "Precision katana parrying and stealth combat set in a brutal Sengoku-era Japan.",
+    "screenshots": [
+      "https://placehold.co/800x450/241612/ff007f?text=Sekiro+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=rXMX4YJ7Lks",
+    "genre": "Action-Adventure",
+    "sizeGB": 18,
+    "available": true,
+    "isNew": false,
+    "isPopular": false,
+    "addedDate": "2026-05-02"
+  },
+  {
+    "id": "g-tlou2",
+    "title": "The Last of Us Part II",
+    "cover": "https://placehold.co/400x530/101d1a/00f3ff?text=TLOU+Part+II",
+    "description": "A gripping, emotionally intense survival action masterpiece set five years after the first game.",
+    "screenshots": [
+      "https://placehold.co/800x450/101d1a/00f3ff?text=TLOU2+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=vhII1qlcZ4E",
+    "genre": "Action-Adventure",
+    "sizeGB": 82,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-02-28"
+  },
+  {
+    "id": "g-it-takes-two",
+    "title": "It Takes Two",
+    "cover": "https://placehold.co/400x530/1c1229/9d00ff?text=It+Takes+Two",
+    "description": "The ultimate split-screen co-op adventure! Perfect pang-bonding with your partner or tropa.",
+    "screenshots": [
+      "https://placehold.co/800x450/1c1229/9d00ff?text=It+Takes+Two+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=ohClxMmNLQQ",
+    "genre": "Co-op",
+    "sizeGB": 36,
+    "available": true,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-06-15"
+  },
+  {
+    "id": "g-mk11",
+    "title": "Mortal Kombat 11 Ultimate",
+    "cover": "https://placehold.co/400x530/26180a/ff007f?text=MK11+Ultimate",
+    "description": "All DLC fighters, story expansions, and brutal fatalities included for nonstop local 1v1 matches.",
+    "screenshots": [
+      "https://placehold.co/800x450/26180a/ff007f?text=MK11+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=7zwQPJmg-Kg",
+    "genre": "Fighting",
+    "sizeGB": 85,
+    "available": true,
+    "isNew": false,
+    "isPopular": false,
+    "addedDate": "2026-05-20"
+  },
+  {
+    "id": "g-eafc25",
+    "title": "EA Sports FC 25",
+    "cover": "https://placehold.co/400x530/0f2419/00f3ff?text=EA+FC+25",
+    "description": "Experience 5v5 Rush mode, updated football kits, and Career Mode upgrades.",
+    "screenshots": [
+      "https://placehold.co/800x450/0f2419/00f3ff?text=EA+FC+25+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=pBM2xyco_Kg",
+    "genre": "Sports",
+    "sizeGB": 48,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-10-12"
+  },
+  {
+    "id": "g-hollow-knight",
+    "title": "Hollow Knight: Voidheart Edition",
+    "cover": "https://placehold.co/400x530/111827/00f3ff?text=Hollow+Knight",
+    "description": "Lightweight indie gem! Explore the vast ruined kingdom of Hallownest in this hand-drawn Metroidvania.",
+    "screenshots": [
+      "https://placehold.co/800x450/111827/00f3ff?text=Hollow+Knight+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=UAO2urG23S4",
+    "genre": "Indie",
+    "sizeGB": 8,
+    "available": true,
+    "isNew": false,
+    "isPopular": false,
+    "addedDate": "2026-07-01"
+  },
+  {
+    "id": "g-cyberpunk",
+    "title": "Cyberpunk 2077 (Backport Maintenance)",
+    "cover": "https://placehold.co/400x530/292408/ff007f?text=Cyberpunk+2077",
+    "description": "Open-world futuristic RPG set in Night City. Currently under file re-verification — back soon!",
+    "screenshots": [
+      "https://placehold.co/800x450/292408/ff007f?text=Cyberpunk+1"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=8X2kIfS6fb8",
+    "genre": "RPG",
+    "sizeGB": 98,
+    "available": false,
+    "isNew": false,
+    "isPopular": true,
+    "addedDate": "2026-08-08"
+  }
+]

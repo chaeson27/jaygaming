@@ -1,0 +1,155 @@
+/* ==========================================================================
+   JAY GAMING - ADMIN PANEL STYLES
+   ========================================================================== */
+
+.admin-login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-box {
+  max-width: 440px;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.security-note {
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  color: #ffd54f;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  text-align: left;
+  margin: 1rem 0;
+}
+
+.admin-topbar {
+  background: #0c0c18;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 800;
+}
+
+.admin-topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+}
+
+.tab-btn {
+  background: #151526;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  font-family: var(--font-sub);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: rgba(0, 243, 255, 0.16);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table th {
+  background: #16162a;
+  font-family: var(--font-sub);
+  color: var(--cyan);
+  white-space: nowrap;
+}
+
+.admin-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.thumb-sm {
+  width: 42px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.download-banner {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.12), rgba(255, 0, 127, 0.12));
+  border: 1px solid var(--cyan);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.product-edit-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.variant-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 700px) {
+  .variant-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

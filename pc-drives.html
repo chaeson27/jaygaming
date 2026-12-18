@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC External Hard Drives | Jay Gaming PH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="section-title"><i class="fa-solid fa-desktop magenta-text"></i> PC External Hard Drives</h1>
+      <p class="section-subtitle">USB 3.0 external drives for laptops and gaming PCs. No more overnight 100GB downloads!</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2" id="pcDrivesGrid"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/games.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const data = await loadProductsData();
+      const items = data.products.filter(p => p.category === "pc-drives");
+      renderProductCards("pcDrivesGrid", items);
+    });
+  </script>
+</body>
+</html>

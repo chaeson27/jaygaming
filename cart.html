@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart & Checkout | Jay Gaming PH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="section-title"><i class="fa-solid fa-cart-shopping neon-text"></i> Your Order Cart</h1>
+      <p class="section-subtitle">Review your items and selected games, then send your order via Messenger, Viber, or WhatsApp.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2" style="align-items:start;">
+      <!-- Cart Items -->
+      <div id="cartItemsContainer"></div>
+
+      <!-- Checkout Form -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:1rem; border-bottom:1px solid var(--border-subtle); margin-bottom:1rem;">
+          <h3>Order Total</h3>
+          <span class="price-tag" id="cartTotalAmount" style="font-size:1.6rem;">₱0</span>
+        </div>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" class="input" id="custName" placeholder="e.g. Mark Santos">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="text" class="input" id="custPhone" placeholder="e.g. 0917-123-4567">
+        </div>
+        <div class="form-group">
+          <label>Complete Delivery Address *</label>
+          <textarea class="textarea" id="custAddress" rows="2" placeholder="House/Brgy, City, Province"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Order Notes (Payment method / Meetup request)</label>
+          <input type="text" class="input" id="custNotes" placeholder="e.g. GCash payment / J&T shipping">
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.65rem; margin-top:1rem;">
+          <button type="button" class="btn btn-primary" id="orderMessengerBtn">
+            <i class="fa-brands fa-facebook-messenger"></i> Place Order via Messenger
+          </button>
+          <div class="grid-2" style="gap:0.65rem;">
+            <button type="button" class="btn btn-magenta" id="orderViberBtn">
+              <i class="fa-brands fa-viber"></i> Viber
+            </button>
+            <button type="button" class="btn btn-outline" id="orderWhatsAppBtn" style="border-color:var(--green); color:var(--green);">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+          <button type="button" class="btn btn-outline" id="copyOrderBtn">
+            <i class="fa-regular fa-copy"></i> Copy Order Summary
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

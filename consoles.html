@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS4 & PS5 Consoles | Jay Gaming PH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="section-title"><i class="fa-solid fa-gamepad neon-text"></i> PS4 & PS5 Consoles</h1>
+      <p class="section-subtitle">Deep-cleaned, stress-tested units with warranty. Choose your console below.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 style="margin-bottom:1rem; color:var(--cyan);">PlayStation 4 Units</h2>
+    <div class="grid-2" id="ps4ConsolesGrid" style="margin-bottom:2.5rem;"></div>
+
+    <h2 style="margin-bottom:1rem; color:var(--magenta);">PlayStation 5 Units</h2>
+    <div class="grid-2" id="ps5ConsolesGrid"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/games.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const data = await loadProductsData();
+      const consoles = data.products.filter(p => p.category === "consoles");
+      renderProductCards("ps4ConsolesGrid", consoles.filter(c => c.consoleType === "PS4"));
+      renderProductCards("ps5ConsolesGrid", consoles.filter(c => c.consoleType === "PS5"));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS4 Jailbreak Service | Jay Gaming PH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="section-title"><i class="fa-solid fa-unlock-keyhole neon-text"></i> PS4 Jailbreak Service</h1>
+      <p class="section-subtitle">Unlock your PS4's full offline gaming potential safely with GoldHEN (Firmware 11.00 or lower).</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2" style="margin-bottom:2.5rem;">
+      <!-- Dynamic service pricing card from products.json -->
+      <div id="jailbreakProductGrid"></div>
+
+      <!-- How It Works & What's Included -->
+      <div class="card">
+        <h3 style="margin-bottom:0.8rem;"><i class="fa-solid fa-list-check neon-text"></i> How It Works & What's Included</h3>
+        <ol style="padding-left:1.25rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.65rem;">
+          <li><strong>Check Your Firmware:</strong> Go to <em>Settings → System → System Information</em>. Must be <strong>11.00 or lower</strong>.</li>
+          <li><strong>Book a Slot:</strong> Fill out the booking form below for meetup or shipping.</li>
+          <li><strong>GoldHEN Setup:</strong> We configure the jailbreak, block automatic Sony updates, and include the activator USB/dongle.</li>
+          <li><strong>Bonus:</strong> Includes 3 free games installed + easy Taglish guide on how to activate anytime!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="card" style="max-width:720px; margin:0 auto;">
+      <h2 style="margin-bottom:0.4rem;">Book Your Jailbreak Slot</h2>
+      <p style="color:var(--text-muted); margin-bottom:1.25rem;">Fill this out and send directly to our Messenger or Viber for fast confirmation.</p>
+
+      <form id="jbBookingForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" class="input" id="jbName" required placeholder="e.g. Juan Dela Cruz">
+          </div>
+          <div class="form-group">
+            <label>PS4 Model</label>
+            <select class="select" id="jbModel">
+              <option>PS4 Phat</option>
+              <option>PS4 Slim</option>
+              <option>PS4 Pro</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Current Firmware Version</label>
+            <input type="text" class="input" id="jbFirmware" required placeholder="e.g. 9.00, 10.50, 11.00">
+          </div>
+          <div class="form-group">
+            <label>Preferred Service Method</label>
+            <select class="select" id="jbMethod">
+              <option>Local Meetup / Drop-off</option>
+              <option>Ship Console via LBC / J&T</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes (Optional)</label>
+          <textarea class="textarea" id="jbNotes" rows="2" placeholder="Want to add an external hard drive too?"></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <button type="button" class="btn btn-primary" id="jbMessengerBtn"><i class="fa-brands fa-facebook-messenger"></i> Book via Messenger</button>
+          <button type="button" class="btn btn-magenta" id="jbViberBtn"><i class="fa-brands fa-viber"></i> Book via Viber</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/games.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const data = await loadProductsData();
+      renderProductCards("jailbreakProductGrid", data.products.filter(p => p.category === "jailbreak"));
+
+      function getBookingMsg() {
+        const name = document.getElementById("jbName").value.trim();
+        const fw = document.getElementById("jbFirmware").value.trim();
+        if (!name || !fw) { showToast("Please enter your Name and Firmware Version!"); return null; }
+        return [
+          "🔓 PS4 JAILBREAK BOOKING - JAY GAMING",
+          `Name: ${name}`,
+          `PS4 Model: ${document.getElementById("jbModel").value}`,
+          `Firmware: ${fw}`,
+          `Method: ${document.getElementById("jbMethod").value}`,
+          `Notes: ${document.getElementById("jbNotes").value.trim() || "None"}`
+        ].join("\n");
+      }
+
+      document.getElementById("jbMessengerBtn").addEventListener("click", () => {
+        const msg = getBookingMsg();
+        if (!msg) return;
+        navigator.clipboard?.writeText(msg);
+        window.open(`https://m.me/${STORE_CONFIG.messengerUsername}?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+
+      document.getElementById("jbViberBtn").addEventListener("click", () => {
+        const msg = getBookingMsg();
+        if (!msg) return;
+        navigator.clipboard?.writeText(msg);
+        window.open(`viber://forward?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+    });
+  </script>
+</body>
+</html>

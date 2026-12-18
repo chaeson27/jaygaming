@@ -1,0 +1,122 @@
+{
+  "driveRules": {
+    "320GB": { "capacityGB": 320, "maxGames": 10 },
+    "500GB": { "capacityGB": 500, "maxGames": 16 },
+    "1TB":   { "capacityGB": 1000, "maxGames": 32 },
+    "2TB":   { "capacityGB": 2000, "maxGames": 65 }
+  },
+  "products": [
+    {
+      "id": "ps4-hdd",
+      "name": "PS4 Pre-Loaded External Hard Drive",
+      "category": "ps4-drives",
+      "featured": true,
+      "requiresGameSelection": true,
+      "inStock": true,
+      "condition": "Brand New Enclosure / 100% Health Drive",
+      "image": "https://placehold.co/600x400/12121f/00f3ff?text=PS4+External+HDD",
+      "description": "Plug-and-play USB 3.0 external hard drive for Jailbroken PS4 (9.00 / 11.00). Tested 100% Sentinel health with free game installation!",
+      "variants": [
+        { "label": "320GB", "price": 700, "capacityGB": 320, "inStock": true },
+        { "label": "500GB", "price": 1400, "capacityGB": 500, "inStock": true },
+        { "label": "1TB",   "price": 2500, "capacityGB": 1000, "inStock": true },
+        { "label": "2TB",   "price": 4200, "capacityGB": 2000, "inStock": true }
+      ]
+    },
+    {
+      "id": "pc-hdd",
+      "name": "PC Plug & Play External Game Drive",
+      "category": "pc-drives",
+      "featured": true,
+      "requiresGameSelection": false,
+      "inStock": true,
+      "condition": "Brand New Enclosure / 100% Health Drive",
+      "image": "https://placehold.co/600x400/12121f/ff007f?text=PC+External+Drive",
+      "description": "High-speed USB 3.0 external drive pre-loaded with top AAA PC games or formatted clean for your Steam/Epic library. Ready to play!",
+      "variants": [
+        { "label": "320GB", "price": 700, "capacityGB": 320, "inStock": true },
+        { "label": "500GB", "price": 1200, "capacityGB": 500, "inStock": true },
+        { "label": "1TB",   "price": 2200, "capacityGB": 1000, "inStock": true },
+        { "label": "2TB",   "price": 3600, "capacityGB": 2000, "inStock": true }
+      ]
+    },
+    {
+      "id": "ps4-jailbreak-service",
+      "name": "PS4 Jailbreak Service (FW 9.00 & 11.00)",
+      "category": "jailbreak",
+      "featured": true,
+      "requiresGameSelection": false,
+      "inStock": true,
+      "condition": "Service + Free 3 Games",
+      "image": "https://placehold.co/600x400/12121f/9d00ff?text=PS4+Jailbreak+Service",
+      "description": "Safe, clean GoldHEN setup for PS4 Phat, Slim, and Pro on firmware 11.00 or lower. Includes activator dongle/USB setup and full walkthrough.",
+      "variants": [
+        { "label": "FW 9.00 Setup", "price": 1000, "inStock": true },
+        { "label": "FW 11.00 + Dongle", "price": 1500, "inStock": true }
+      ]
+    },
+    {
+      "id": "ps4-slim-500",
+      "name": "PlayStation 4 Slim 500GB",
+      "category": "consoles",
+      "consoleType": "PS4",
+      "featured": true,
+      "requiresGameSelection": false,
+      "inStock": true,
+      "condition": "Pre-owned • 9.5/10 Mint • Deep Cleaned",
+      "image": "https://placehold.co/600x400/12121f/00f3ff?text=PS4+Slim+500GB",
+      "description": "Freshly repasted & deep cleaned. Comes with 1 original DualShock 4 controller, HDMI cable, power cord, and 7-day replacement warranty.",
+      "variants": [
+        { "label": "Standard (Online)", "price": 8500, "inStock": true },
+        { "label": "Jailbroken + Games", "price": 10500, "inStock": true }
+      ]
+    },
+    {
+      "id": "ps4-pro-1tb",
+      "name": "PlayStation 4 Pro 1TB (4K Ready)",
+      "category": "consoles",
+      "consoleType": "PS4",
+      "featured": false,
+      "requiresGameSelection": false,
+      "inStock": true,
+      "condition": "Pre-owned • 9/10 Good • Thermal Repasted",
+      "image": "https://placehold.co/600x400/12121f/00f3ff?text=PS4+Pro+1TB",
+      "description": "Smooth 4K/60fps performance for heavy AAA titles. Includes 1 DualShock 4, complete cables, and stress-test video before shipping.",
+      "variants": [
+        { "label": "Standard 1TB", "price": 11500, "inStock": true },
+        { "label": "Jailbroken 1TB", "price": 13500, "inStock": false }
+      ]
+    },
+    {
+      "id": "ps5-slim-disc",
+      "name": "PlayStation 5 Slim Disc Edition 1TB",
+      "category": "consoles",
+      "consoleType": "PS5",
+      "featured": true,
+      "requiresGameSelection": false,
+      "inStock": true,
+      "condition": "Brand New / Sealed (Asian Variant)",
+      "image": "https://placehold.co/600x400/12121f/ff007f?text=PS5+Slim+Disc+1TB",
+      "description": "Ultra-fast SSD, ray tracing, and haptic DualSense controller. Play both PS5 and PS4 physical discs.",
+      "variants": [
+        { "label": "1 Controller", "price": 27500, "inStock": true },
+        { "label": "2 Controllers Bundle", "price": 31000, "inStock": true }
+      ]
+    },
+    {
+      "id": "ps5-digital-preowned",
+      "name": "PlayStation 5 Digital Edition 825GB",
+      "category": "consoles",
+      "consoleType": "PS5",
+      "featured": false,
+      "requiresGameSelection": false,
+      "inStock": false,
+      "condition": "Pre-owned • 9.5/10 Like New",
+      "image": "https://placehold.co/600x400/12121f/9d00ff?text=PS5+Digital+825GB",
+      "description": "Clean unit with original box, DualSense controller, stand, and HDMI 2.1 cable. Currently restocking — message us to reserve!",
+      "variants": [
+        { "label": "825GB Unit", "price": 21500, "inStock": false }
+      ]
+    }
+  ]
+}
