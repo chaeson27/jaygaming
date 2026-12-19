@@ -102,7 +102,12 @@ function renderCartPage() {
     grandTotal += subtotal;
 
     let gamesBlock = "";
-    if (item.capacityGB && item.productId === "ps4-hdd") {
+    const isDriveWithGames =
+      item.capacityGB &&
+      (item.requiresGameSelection || item.productId === "ps4-hdd" || item.productId === "pc-hdd");
+
+    if (isDriveWithGames) {
+      const pLabel = item.platform === "pc" || item.productId === "pc-hdd" ? "PC" : "PS4";
       const usedGB = (item.selectedGames || []).reduce((s, g) => s + Number(g.sizeGB), 0);
       const pills = item.emptyDrive
         ? `<span class="game-pill">Empty Drive (No Games Requested)</span>`
@@ -111,7 +116,7 @@ function renderCartPage() {
       gamesBlock = `
         <div class="selected-games-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-            <strong>Selected Games (${item.emptyDrive ? '0' : item.selectedGames.length}) • ${usedGB} GB / ${item.capacityGB} GB</strong>
+            <strong>Selected ${pLabel} Games (${item.emptyDrive ? "0" : (item.selectedGames || []).length}) • ${usedGB} GB / ${item.capacityGB} GB</strong>
             <button type="button" class="btn btn-outline btn-sm edit-games-btn" data-id="${item.cartItemId}">
               <i class="fa-solid fa-pen"></i> Edit games
             </button>
@@ -159,6 +164,7 @@ function renderCartPage() {
       if (!target || typeof openGamePickerModal !== "function") return;
       const data = await loadProductsData();
       const product = data.products.find(p => p.id === target.productId);
+      if (!product) return;
       const variant = product.variants.find(v => v.label === target.variantLabel) || { label: target.variantLabel, price: target.price, capacityGB: target.capacityGB };
       openGamePickerModal({
         product,
@@ -202,11 +208,12 @@ function buildOrderText() {
     const sub = item.price * item.qty;
     total += sub;
     lines.push(`${idx + 1}. ${item.name} [${item.variantLabel}] x${item.qty} = ${formatPeso(sub)}`);
+    const pLabel = item.platform === "pc" || item.productId === "pc-hdd" ? "PC" : "PS4";
     if (item.emptyDrive) {
-      lines.push(`   ↳ Games: Empty Drive (No games)`);
+      lines.push(`   ↳ ${pLabel} Games: Empty Drive (No games)`);
     } else if (item.selectedGames && item.selectedGames.length) {
       const gameNames = item.selectedGames.map(g => `${g.title} (${g.sizeGB}GB)`).join(", ");
-      lines.push(`   ↳ Games (${item.selectedGames.length}): ${gameNames}`);
+      lines.push(`   ↳ ${pLabel} Games (${item.selectedGames.length}): ${gameNames}`);
     }
   });
 

@@ -11,7 +11,9 @@
     "available": true,
     "isNew": true,
     "isPopular": false,
-    "addedDate": "2026-12-19"
+    "addedDate": "2026-12-19",
+    "availablePS4": true,
+    "availablePC": true
   },
   {
     "id": "g-rdr2",
@@ -28,7 +30,9 @@
     "available": true,
     "isNew": false,
     "isPopular": true,
-    "addedDate": "2026-01-10"
+    "addedDate": "2026-01-10",
+    "availablePS4": true,
+    "availablePC": true
   },
   {
     "id": "g-gow-ragnarok",
@@ -44,7 +48,9 @@
     "available": true,
     "isNew": false,
     "isPopular": true,
-    "addedDate": "2026-02-14"
+    "addedDate": "2026-02-14",
+    "availablePS4": true,
+    "availablePC": true
   },
   {
     "id": "g-gtav",
@@ -252,6 +258,8 @@
     "available": false,
     "isNew": false,
     "isPopular": true,
-    "addedDate": "2026-08-08"
+    "addedDate": "2026-08-08",
+    "availablePS4": false,
+    "availablePC": false
   }
 ]

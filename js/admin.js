@@ -1,8 +1,7 @@
 /* ==========================================================================
    JAY GAMING - ADMIN.JS
-   Full visual no-backend editor for products.json and games.json.
-   Supports Add, Edit, Delete, Stock/Visibility Toggles, Drive Rules,
-   CSV Import, Live Preview via localStorage, and JSON File Downloads.
+   Full visual editor for products.json and games.json with separate PS4/PC
+   game availability, safe event binding, and JSON export.
    ========================================================================== */
 
 // Basic client-side password (deterrent only - static sites cannot hide passwords)
@@ -26,6 +25,11 @@ let editingGameIndex = -1;
 let editingProductIndex = -1;
 
 /* ---------- Helpers ---------- */
+function on(id, event, handler) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener(event, handler);
+}
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
     "&": "&amp;",
@@ -47,6 +51,16 @@ function makeId(prefix, label) {
     .replace(/^-|-$/g, "")
     .slice(0, 28) || "item";
   return `${prefix}-${slug}-${Date.now().toString(36).slice(-4)}`;
+}
+
+function getAdminGameAvail(game) {
+  const hasPS4 = typeof game.availablePS4 === "boolean";
+  const hasPC = typeof game.availablePC === "boolean";
+  if (hasPS4 || hasPC) {
+    return { ps4: Boolean(game.availablePS4), pc: Boolean(game.availablePC) };
+  }
+  const legacy = game.available !== false;
+  return { ps4: legacy, pc: legacy };
 }
 
 function adminToast(msg) {
@@ -85,9 +99,9 @@ function saveDrafts(msg = "Saved to live preview!") {
 }
 
 /* ---------- Login Gate ---------- */
-document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+on("adminLoginForm", "submit", async (e) => {
   e.preventDefault();
-  const pass = document.getElementById("adminPasswordInput").value;
+  const pass = document.getElementById("adminPasswordInput")?.value || "";
   if (pass === ADMIN_PASS) {
     document.getElementById("adminLoginScreen").style.display = "none";
     document.getElementById("adminDashboard").style.display = "block";
@@ -97,25 +111,29 @@ document.getElementById("adminLoginForm").addEventListener("submit", async (e) =
   }
 });
 
-/* ---------- Load Data (localStorage draft -> fallback to /data/*.json) ---------- */
+/* ---------- Load Data (safe localStorage fallback -> /data/*.json) ---------- */
+async function loadJsonWithDraft(storageKey, url, fallbackValue) {
+  const raw = localStorage.getItem(storageKey);
+  if (raw) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      console.warn(`Corrupted local draft in ${storageKey}, falling back to ${url}`);
+      localStorage.removeItem(storageKey);
+    }
+  }
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+  return (await res.json()) ?? fallbackValue;
+}
+
 async function loadAdminData() {
   try {
-    const localGames = localStorage.getItem(GAMES_STORAGE_KEY);
-    const localProds = localStorage.getItem(PRODUCTS_STORAGE_KEY);
-
-    if (localGames) {
-      adminGames = JSON.parse(localGames);
-    } else {
-      const res = await fetch("data/games.json", { cache: "no-store" });
-      adminGames = await res.json();
-    }
-
-    if (localProds) {
-      adminProductsData = JSON.parse(localProds);
-    } else {
-      const res = await fetch("data/products.json", { cache: "no-store" });
-      adminProductsData = await res.json();
-    }
+    adminGames = await loadJsonWithDraft(GAMES_STORAGE_KEY, "data/games.json", []);
+    adminProductsData = await loadJsonWithDraft(PRODUCTS_STORAGE_KEY, "data/products.json", {
+      driveRules: {},
+      products: []
+    });
 
     if (!Array.isArray(adminGames)) adminGames = [];
     if (!adminProductsData || typeof adminProductsData !== "object") {
@@ -129,8 +147,8 @@ async function loadAdminData() {
     renderProductsManager();
     renderRulesManager();
   } catch (err) {
-    console.error(err);
-    adminToast("Failed to load data JSON files. Open via Live Server or your live host.");
+    console.error("Admin load error:", err);
+    adminToast("Failed to load data JSON files. Check F12 Console for details.");
   }
 }
 
@@ -140,28 +158,40 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
+    const target = document.getElementById(btn.dataset.tab);
+    if (target) target.classList.add("active");
   });
 });
 
+/* ---------- Close Modals with Escape Key ---------- */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeGameModal();
+    closeProductModal();
+  }
+});
+
 /* ==========================================================================
-   1. GAMES MANAGER (Add, Edit, Delete, Hide/Show, Bulk Actions)
+   1. GAMES MANAGER (Add, Edit, Delete, PS4/PC Toggles, Bulk Actions)
    ========================================================================== */
 function renderGamesTable() {
   const tbody = document.getElementById("adminGamesTbody");
-  const q = (document.getElementById("adminGameSearch").value || "").toLowerCase();
-  const status = document.getElementById("adminGameStatusFilter").value;
+  if (!tbody) return;
+  const q = (document.getElementById("adminGameSearch")?.value || "").toLowerCase();
+  const status = document.getElementById("adminGameStatusFilter")?.value || "all";
 
   const filtered = adminGames
-    .map((g, idx) => ({ game: g, idx }))
-    .filter(({ game }) => {
+    .map((g, idx) => ({ game: g, idx, avail: getAdminGameAvail(g) }))
+    .filter(({ game, avail }) => {
       const matchText =
         String(game.title || "").toLowerCase().includes(q) ||
         String(game.genre || "").toLowerCase().includes(q);
       const matchStatus =
         status === "all" ||
-        (status === "visible" && game.available) ||
-        (status === "hidden" && !game.available);
+        (status === "ps4" && avail.ps4) ||
+        (status === "pc" && avail.pc) ||
+        (status === "both" && avail.ps4 && avail.pc) ||
+        (status === "hidden" && !avail.ps4 && !avail.pc);
       return matchText && matchStatus;
     });
 
@@ -170,7 +200,7 @@ function renderGamesTable() {
     return;
   }
 
-  tbody.innerHTML = filtered.map(({ game: g, idx }) => `
+  tbody.innerHTML = filtered.map(({ game: g, idx, avail }) => `
     <tr>
       <td><input type="checkbox" class="bulk-game-cb" data-idx="${idx}"></td>
       <td><img src="${escapeHtml(g.cover || FALLBACK_COVER)}" class="thumb-sm" alt="" loading="lazy"></td>
@@ -183,9 +213,12 @@ function renderGamesTable() {
       </td>
       <td>${escapeHtml(g.genre)}</td>
       <td>${Number(g.sizeGB || 0)} GB</td>
-      <td>
-        <button type="button" class="btn btn-sm ${g.available ? "btn-primary" : "btn-outline"}" data-action="toggle-game" data-idx="${idx}">
-          ${g.available ? "Visible" : "Hidden"}
+      <td style="white-space:nowrap;">
+        <button type="button" class="btn btn-sm ${avail.ps4 ? "btn-primary" : "btn-outline"}" data-action="toggle-ps4" data-idx="${idx}" title="Toggle PS4 availability">
+          PS4 ${avail.ps4 ? "ON" : "OFF"}
+        </button>
+        <button type="button" class="btn btn-sm ${avail.pc ? "btn-magenta" : "btn-outline"}" data-action="toggle-pc" data-idx="${idx}" title="Toggle PC availability">
+          PC ${avail.pc ? "ON" : "OFF"}
         </button>
       </td>
       <td style="white-space:nowrap;">
@@ -203,15 +236,19 @@ function renderGamesTable() {
   if (selectAll) selectAll.checked = false;
 }
 
-document.getElementById("adminGamesTbody").addEventListener("click", (e) => {
+on("adminGamesTbody", "click", (e) => {
   const btn = e.target.closest("button[data-action]");
   if (!btn) return;
   const idx = Number(btn.dataset.idx);
   const action = btn.dataset.action;
 
-  if (action === "toggle-game") {
-    adminGames[idx].available = !adminGames[idx].available;
-    saveDrafts("Game visibility updated!");
+  if (action === "toggle-ps4" || action === "toggle-pc") {
+    const g = adminGames[idx];
+    const avail = getAdminGameAvail(g);
+    g.availablePS4 = action === "toggle-ps4" ? !avail.ps4 : avail.ps4;
+    g.availablePC = action === "toggle-pc" ? !avail.pc : avail.pc;
+    g.available = g.availablePS4 || g.availablePC;
+    saveDrafts(`${g.title}: PS4 ${g.availablePS4 ? "ON" : "OFF"} / PC ${g.availablePC ? "ON" : "OFF"}`);
     renderGamesTable();
   } else if (action === "edit-game") {
     openGameEditor(idx);
@@ -223,18 +260,18 @@ document.getElementById("adminGamesTbody").addEventListener("click", (e) => {
   }
 });
 
-document.getElementById("selectAllGamesCb").addEventListener("change", (e) => {
+on("selectAllGamesCb", "change", (e) => {
   document.querySelectorAll(".bulk-game-cb").forEach(cb => { cb.checked = e.target.checked; });
 });
 
 function updateGamePreview() {
-  const val = document.getElementById("gfCover").value.trim();
-  document.getElementById("gfCoverPreview").src = val || FALLBACK_COVER;
+  const img = document.getElementById("gfCoverPreview");
+  const val = document.getElementById("gfCover")?.value.trim() || "";
+  if (img) img.src = val || FALLBACK_COVER;
 }
-document.getElementById("gfCover").addEventListener("input", updateGamePreview);
-document.getElementById("gfCoverPreview").addEventListener("error", (e) => {
-  e.target.src = FALLBACK_COVER;
-});
+
+on("gfCover", "input", updateGamePreview);
+on("gfCoverPreview", "error", (e) => { e.target.src = FALLBACK_COVER; });
 
 function openGameEditor(idx = -1) {
   editingGameIndex = idx;
@@ -246,10 +283,12 @@ function openGameEditor(idx = -1) {
     trailer: "",
     genre: "Action-Adventure",
     sizeGB: 50,
-    available: true,
+    availablePS4: true,
+    availablePC: true,
     isNew: true,
     isPopular: false
   };
+  const avail = getAdminGameAvail(g);
 
   document.getElementById("gameFormTitle").textContent = idx >= 0 ? "Edit Game" : "Add New Game";
   document.getElementById("gfTitle").value = g.title || "";
@@ -259,26 +298,27 @@ function openGameEditor(idx = -1) {
   document.getElementById("gfTrailer").value = g.trailer || "";
   document.getElementById("gfScreenshots").value = (g.screenshots || []).join(", ");
   document.getElementById("gfDesc").value = g.description || "";
-  document.getElementById("gfAvailable").checked = g.available !== false;
+  document.getElementById("gfAvailPS4").checked = avail.ps4;
+  document.getElementById("gfAvailPC").checked = avail.pc;
   document.getElementById("gfNew").checked = Boolean(g.isNew);
   document.getElementById("gfPopular").checked = Boolean(g.isPopular);
 
   updateGamePreview();
-  document.getElementById("adminGameModal").classList.add("open");
+  document.getElementById("adminGameModal")?.classList.add("open");
 }
 
 function closeGameModal() {
-  document.getElementById("adminGameModal").classList.remove("open");
+  document.getElementById("adminGameModal")?.classList.remove("open");
 }
 
-document.getElementById("addNewGameBtn").addEventListener("click", () => openGameEditor(-1));
-document.getElementById("closeAdminGameModal").addEventListener("click", closeGameModal);
-document.getElementById("cancelAdminGameBtn").addEventListener("click", closeGameModal);
-document.getElementById("adminGameModal").addEventListener("click", (e) => {
+on("addNewGameBtn", "click", () => openGameEditor(-1));
+on("closeAdminGameModal", "click", closeGameModal);
+on("cancelAdminGameBtn", "click", closeGameModal);
+on("adminGameModal", "click", (e) => {
   if (e.target.id === "adminGameModal") closeGameModal();
 });
 
-document.getElementById("adminGameForm").addEventListener("submit", (e) => {
+on("adminGameForm", "submit", (e) => {
   e.preventDefault();
   const title = document.getElementById("gfTitle").value.trim();
   const sizeGB = Number(document.getElementById("gfSize").value);
@@ -286,6 +326,9 @@ document.getElementById("adminGameForm").addEventListener("submit", (e) => {
     adminToast("Enter a valid Game Title and File Size (GB).");
     return;
   }
+
+  const availPS4 = document.getElementById("gfAvailPS4").checked;
+  const availPC = document.getElementById("gfAvailPC").checked;
 
   const obj = {
     id: editingGameIndex >= 0 ? adminGames[editingGameIndex].id : makeId("g", title),
@@ -296,7 +339,9 @@ document.getElementById("adminGameForm").addEventListener("submit", (e) => {
     trailer: document.getElementById("gfTrailer").value.trim(),
     genre: document.getElementById("gfGenre").value.trim(),
     sizeGB,
-    available: document.getElementById("gfAvailable").checked,
+    availablePS4: availPS4,
+    availablePC: availPC,
+    available: availPS4 || availPC,
     isNew: document.getElementById("gfNew").checked,
     isPopular: document.getElementById("gfPopular").checked,
     addedDate: editingGameIndex >= 0
@@ -316,27 +361,37 @@ document.getElementById("adminGameForm").addEventListener("submit", (e) => {
   closeGameModal();
 });
 
-document.getElementById("adminGameSearch").addEventListener("input", renderGamesTable);
-document.getElementById("adminGameStatusFilter").addEventListener("change", renderGamesTable);
+on("adminGameSearch", "input", renderGamesTable);
+on("adminGameStatusFilter", "change", renderGamesTable);
 
-document.getElementById("bulkEnableBtn").addEventListener("click", () => bulkSetAvailable(true));
-document.getElementById("bulkDisableBtn").addEventListener("click", () => bulkSetAvailable(false));
-
-function bulkSetAvailable(val) {
+function bulkSetPlatform(platform, val) {
   const checked = [...document.querySelectorAll(".bulk-game-cb:checked")];
   if (!checked.length) return adminToast("Select at least 1 game checkbox first.");
-  checked.forEach(cb => { adminGames[Number(cb.dataset.idx)].available = val; });
-  saveDrafts(`Updated ${checked.length} game(s)!`);
+  checked.forEach(cb => {
+    const g = adminGames[Number(cb.dataset.idx)];
+    if (!g) return;
+    const avail = getAdminGameAvail(g);
+    g.availablePS4 = platform === "ps4" ? val : avail.ps4;
+    g.availablePC = platform === "pc" ? val : avail.pc;
+    g.available = g.availablePS4 || g.availablePC;
+  });
+  saveDrafts(`Updated ${platform.toUpperCase()} status on ${checked.length} game(s)!`);
   renderGamesTable();
 }
+
+on("bulkPs4OnBtn", "click", () => bulkSetPlatform("ps4", true));
+on("bulkPs4OffBtn", "click", () => bulkSetPlatform("ps4", false));
+on("bulkPcOnBtn", "click", () => bulkSetPlatform("pc", true));
+on("bulkPcOffBtn", "click", () => bulkSetPlatform("pc", false));
 
 /* ==========================================================================
    2. PRODUCTS MANAGER (Add, Edit, Delete Products & Variants)
    ========================================================================== */
 function renderProductsManager() {
   const container = document.getElementById("adminProductsContainer");
-  const q = (document.getElementById("adminProductSearch").value || "").toLowerCase();
-  const cat = document.getElementById("adminProductCategoryFilter").value;
+  if (!container) return;
+  const q = (document.getElementById("adminProductSearch")?.value || "").toLowerCase();
+  const cat = document.getElementById("adminProductCategoryFilter")?.value || "all";
 
   const filtered = adminProductsData.products
     .map((p, idx) => ({ product: p, idx }))
@@ -401,7 +456,7 @@ function renderProductsManager() {
   });
 }
 
-document.getElementById("adminProductsContainer").addEventListener("click", (e) => {
+on("adminProductsContainer", "click", (e) => {
   const btn = e.target.closest("button[data-action]");
   if (!btn) return;
   const idx = Number(btn.dataset.idx);
@@ -421,36 +476,36 @@ document.getElementById("adminProductsContainer").addEventListener("click", (e) 
   }
 });
 
-document.getElementById("adminProductSearch").addEventListener("input", renderProductsManager);
-document.getElementById("adminProductCategoryFilter").addEventListener("change", renderProductsManager);
+on("adminProductSearch", "input", renderProductsManager);
+on("adminProductCategoryFilter", "change", renderProductsManager);
 
 function syncConsoleTypeVisibility() {
-  const cat = document.getElementById("pfCategory").value;
-  document.getElementById("pfConsoleTypeWrap").style.display = cat === "consoles" ? "block" : "none";
+  const cat = document.getElementById("pfCategory")?.value;
+  const wrap = document.getElementById("pfConsoleTypeWrap");
+  if (wrap) wrap.style.display = cat === "consoles" ? "block" : "none";
 }
 
 function updateProductPreview() {
-  const val = document.getElementById("pfImage").value.trim();
-  document.getElementById("pfImagePreview").src = val || FALLBACK_PRODUCT;
+  const img = document.getElementById("pfImagePreview");
+  const val = document.getElementById("pfImage")?.value.trim() || "";
+  if (img) img.src = val || FALLBACK_PRODUCT;
 }
 
-document.getElementById("pfCategory").addEventListener("change", () => {
+on("pfCategory", "change", () => {
   syncConsoleTypeVisibility();
-  // When creating a new PS4 drive, default Game Picker toggle ON
   if (editingProductIndex < 0) {
+    const cat = document.getElementById("pfCategory").value;
     document.getElementById("pfRequiresGames").checked =
-      document.getElementById("pfCategory").value === "ps4-drives";
+      cat === "ps4-drives" || cat === "pc-drives";
   }
 });
 
-document.getElementById("pfImage").addEventListener("input", updateProductPreview);
-document.getElementById("pfImagePreview").addEventListener("error", (e) => {
-  e.target.src = FALLBACK_PRODUCT;
-});
+on("pfImage", "input", updateProductPreview);
+on("pfImagePreview", "error", (e) => { e.target.src = FALLBACK_PRODUCT; });
 
-/* Variant Row Builder inside Product Modal */
 function addVariantRow(variant = { label: "", price: "", capacityGB: 0, inStock: true }) {
   const container = document.getElementById("pfVariantsContainer");
+  if (!container) return;
   const row = document.createElement("div");
   row.className = "variant-edit-row";
   row.innerHTML = `
@@ -464,17 +519,15 @@ function addVariantRow(variant = { label: "", price: "", capacityGB: 0, inStock:
       <i class="fa-solid fa-trash"></i>
     </button>
   `;
-
   row.querySelector(".v-label").value = variant.label || "";
   row.querySelector(".v-price").value = variant.price ?? "";
   row.querySelector(".v-cap").value = variant.capacityGB ?? "";
   row.querySelector(".v-stock").checked = variant.inStock !== false;
-
   container.appendChild(row);
 }
 
-document.getElementById("addVariantRowBtn").addEventListener("click", () => addVariantRow());
-document.getElementById("pfVariantsContainer").addEventListener("click", (e) => {
+on("addVariantRowBtn", "click", () => addVariantRow());
+on("pfVariantsContainer", "click", (e) => {
   const btn = e.target.closest(".v-remove");
   if (!btn) return;
   const rows = document.querySelectorAll("#pfVariantsContainer .variant-edit-row");
@@ -497,7 +550,7 @@ function openProductEditor(idx = -1) {
     inStock: true,
     featured: false,
     requiresGameSelection: true,
-    variants: [{ label: "500GB", price: 1400, capacityGB: 500, inStock: true }]
+    variants: [{ label: "500GB", price: 1400, capacityGB: 455, inStock: true }]
   };
 
   document.getElementById("productFormTitle").textContent = idx >= 0 ? "Edit Product" : "Add New Product";
@@ -520,21 +573,21 @@ function openProductEditor(idx = -1) {
 
   syncConsoleTypeVisibility();
   updateProductPreview();
-  document.getElementById("adminProductModal").classList.add("open");
+  document.getElementById("adminProductModal")?.classList.add("open");
 }
 
 function closeProductModal() {
-  document.getElementById("adminProductModal").classList.remove("open");
+  document.getElementById("adminProductModal")?.classList.remove("open");
 }
 
-document.getElementById("addNewProductBtn").addEventListener("click", () => openProductEditor(-1));
-document.getElementById("closeAdminProductModal").addEventListener("click", closeProductModal);
-document.getElementById("cancelAdminProductBtn").addEventListener("click", closeProductModal);
-document.getElementById("adminProductModal").addEventListener("click", (e) => {
+on("addNewProductBtn", "click", () => openProductEditor(-1));
+on("closeAdminProductModal", "click", closeProductModal);
+on("cancelAdminProductBtn", "click", closeProductModal);
+on("adminProductModal", "click", (e) => {
   if (e.target.id === "adminProductModal") closeProductModal();
 });
 
-document.getElementById("adminProductForm").addEventListener("submit", (e) => {
+on("adminProductForm", "submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("pfName").value.trim();
   const category = document.getElementById("pfCategory").value;
@@ -589,6 +642,7 @@ document.getElementById("adminProductForm").addEventListener("submit", (e) => {
    ========================================================================== */
 function renderRulesManager() {
   const container = document.getElementById("adminRulesContainer");
+  if (!container) return;
   const rules = adminProductsData.driveRules || {};
   const keys = Object.keys(rules);
 
@@ -615,7 +669,7 @@ function renderRulesManager() {
   `).join("");
 }
 
-document.getElementById("adminRulesContainer").addEventListener("change", (e) => {
+on("adminRulesContainer", "change", (e) => {
   const card = e.target.closest(".rule-card");
   if (!card) return;
   const size = card.dataset.ruleSize;
@@ -628,7 +682,7 @@ document.getElementById("adminRulesContainer").addEventListener("change", (e) =>
   }
 });
 
-document.getElementById("adminRulesContainer").addEventListener("click", (e) => {
+on("adminRulesContainer", "click", (e) => {
   const btn = e.target.closest(".rule-delete");
   if (!btn) return;
   const size = btn.closest(".rule-card").dataset.ruleSize;
@@ -638,7 +692,7 @@ document.getElementById("adminRulesContainer").addEventListener("click", (e) => 
   renderRulesManager();
 });
 
-document.getElementById("addRuleBtn").addEventListener("click", () => {
+on("addRuleBtn", "click", () => {
   const label = document.getElementById("newRuleSize").value.trim();
   const cap = Number(document.getElementById("newRuleCap").value);
   const max = Number(document.getElementById("newRuleMax").value);
@@ -655,8 +709,8 @@ document.getElementById("addRuleBtn").addEventListener("click", () => {
 });
 
 /* ==========================================================================
-   4. BULK CSV IMPORT (Handles quoted commas and empty cells safely)
-   Expected headers: title,genre,sizeGB,cover,description,trailer,available,isNew,isPopular
+   4. BULK CSV IMPORT
+   Expected headers: title,genre,sizeGB,cover,description,trailer,availablePS4,availablePC,isNew,isPopular
    ========================================================================== */
 function parseCsvLine(line) {
   const cols = [];
@@ -683,9 +737,9 @@ function parseCsvLine(line) {
   return cols;
 }
 
-document.getElementById("importCsvBtn").addEventListener("click", () => {
+on("importCsvBtn", "click", () => {
   const fileInput = document.getElementById("csvFileInput");
-  if (!fileInput.files.length) return adminToast("Please choose a .csv file first.");
+  if (!fileInput || !fileInput.files.length) return adminToast("Please choose a .csv file first.");
 
   const reader = new FileReader();
   reader.onload = (e) => {
@@ -696,18 +750,22 @@ document.getElementById("importCsvBtn").addEventListener("click", () => {
     for (let i = 1; i < lines.length; i++) {
       const cols = parseCsvLine(lines[i]);
       if (!cols[0]) continue;
+      const availPS4 = (cols[6] || "true").toLowerCase() !== "false";
+      const availPC = (cols[7] || "true").toLowerCase() !== "false";
       adminGames.unshift({
         id: makeId("g", cols[0]) + "-" + i,
         title: cols[0],
         genre: cols[1] || "Action",
         sizeGB: Number(cols[2]) || 40,
         cover: cols[3] || "https://placehold.co/400x530/12121f/00f3ff?text=" + encodeURIComponent(cols[0]),
-        description: cols[4] || "Pre-loaded PS4 game.",
+        description: cols[4] || "Pre-loaded game.",
         screenshots: [],
         trailer: cols[5] || "",
-        available: (cols[6] || "true").toLowerCase() !== "false",
-        isNew: (cols[7] || "false").toLowerCase() === "true",
-        isPopular: (cols[8] || "false").toLowerCase() === "true",
+        availablePS4: availPS4,
+        availablePC: availPC,
+        available: availPS4 || availPC,
+        isNew: (cols[8] || "false").toLowerCase() === "true",
+        isPopular: (cols[9] || "false").toLowerCase() === "true",
         addedDate: new Date().toISOString().slice(0, 10)
       });
       added++;
@@ -731,15 +789,14 @@ function downloadJSON(filename, dataObj) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  // Delay revoking so mobile browsers finish initiating the download
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   adminToast(`Downloaded ${filename}! Replace it inside data/.`);
 }
 
-document.getElementById("downloadGamesBtn").addEventListener("click", () => downloadJSON("games.json", adminGames));
-document.getElementById("downloadProductsBtn").addEventListener("click", () => downloadJSON("products.json", adminProductsData));
+on("downloadGamesBtn", "click", () => downloadJSON("games.json", adminGames));
+on("downloadProductsBtn", "click", () => downloadJSON("products.json", adminProductsData));
 
-document.getElementById("resetDraftsBtn").addEventListener("click", () => {
+on("resetDraftsBtn", "click", () => {
   if (!confirm("Discard local preview edits and reload original data/*.json files?")) return;
   localStorage.removeItem(GAMES_STORAGE_KEY);
   localStorage.removeItem(PRODUCTS_STORAGE_KEY);

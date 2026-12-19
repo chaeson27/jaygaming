@@ -1064,3 +1064,34 @@ h1, h2, h3, .brand-logo {
     grid-template-columns: 1fr;
   }
 }
+/* ---------- Platform Availability Badges (Solid Filled) ---------- */
+.game-badges {
+  right: 8px;
+  gap: 4px;
+}
+
+.game-badges .tag {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.tag-ps4 {
+  background: #0046be;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.tag-pc {
+  background: #047857;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}

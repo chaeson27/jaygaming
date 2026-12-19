@@ -33,22 +33,38 @@ function showToast(message) {
   window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
-/* ---------- Data Loaders (Supports Admin Live Preview via localStorage) ---------- */
-async function loadProductsData() {
-  const override = localStorage.getItem("jay_admin_products");
-  if (override) {
-    try { return JSON.parse(override); } catch (e) { console.warn("Invalid local products override"); }
+/* ---------- Data Loaders (Always reads /data/*.json unless Preview Mode is on) ---------- */
+function isPreviewMode() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("preview") === "1") {
+    sessionStorage.setItem("jg_preview", "1");
+  } else if (params.get("preview") === "0") {
+    sessionStorage.removeItem("jg_preview");
   }
-  const res = await fetch("data/products.json");
+  return sessionStorage.getItem("jg_preview") === "1";
+}
+
+async function loadProductsData() {
+  if (isPreviewMode()) {
+    const override = localStorage.getItem("jay_admin_products");
+    if (override) {
+      try { return JSON.parse(override); } catch (e) { console.warn("Invalid local products override"); }
+    }
+  }
+  const res = await fetch(`data/products.json?v=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} loading data/products.json`);
   return await res.json();
 }
 
 async function loadGamesData() {
-  const override = localStorage.getItem("jay_admin_games");
-  if (override) {
-    try { return JSON.parse(override); } catch (e) { console.warn("Invalid local games override"); }
+  if (isPreviewMode()) {
+    const override = localStorage.getItem("jay_admin_games");
+    if (override) {
+      try { return JSON.parse(override); } catch (e) { console.warn("Invalid local games override"); }
+    }
   }
-  const res = await fetch("data/games.json");
+  const res = await fetch(`data/games.json?v=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} loading data/games.json`);
   return await res.json();
 }
 

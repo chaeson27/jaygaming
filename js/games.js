@@ -1,18 +1,58 @@
 /* ==========================================================================
    JAY GAMING - GAMES.JS
-   1. "Choose Your Games" Modal (for PS4 Hard Drives + Edit Games in Cart)
-   2. Games Library Page (Browse, Filter, Detail Modal with YouTube Trailer)
+   1. "Choose Your Games" Modal (filters strictly by PS4 or PC availability)
+   2. Games Library Page (Platform filter, PS4/PC badges, trailer modal)
    ========================================================================== */
 
-const PRESELECT_KEY = "jay_preselected_games";
-
-function getPreselectedIds() {
-  try { return JSON.parse(localStorage.getItem(PRESELECT_KEY)) || []; }
-  catch { return []; }
+function getGameAvailability(game) {
+  const hasPS4 = typeof game.availablePS4 === "boolean";
+  const hasPC = typeof game.availablePC === "boolean";
+  if (hasPS4 || hasPC) {
+    return {
+      ps4: Boolean(game.availablePS4),
+      pc: Boolean(game.availablePC)
+    };
+  }
+  // Fallback for older games.json entries that only have "available"
+  const legacy = game.available !== false;
+  return { ps4: legacy, pc: legacy };
 }
 
-function savePreselectedIds(ids) {
-  localStorage.setItem(PRESELECT_KEY, JSON.stringify([...new Set(ids)]));
+function getPlatformForProduct(product) {
+  if (
+    product?.platform === "pc" ||
+    product?.category === "pc-drives" ||
+    product?.id === "pc-hdd"
+  ) {
+    return "pc";
+  }
+  return "ps4";
+}
+
+function escapeGameHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+function preselectKey(platform) {
+  return platform === "pc" ? "jay_preselected_games_pc" : "jay_preselected_games_ps4";
+}
+
+function getPreselectedIds(platform) {
+  try {
+    return JSON.parse(localStorage.getItem(preselectKey(platform))) || [];
+  } catch {
+    return [];
+  }
+}
+
+function savePreselectedIds(platform, ids) {
+  localStorage.setItem(preselectKey(platform), JSON.stringify([...new Set(ids)]));
 }
 
 // Converts standard YouTube URLs into safe embed URLs
@@ -24,12 +64,13 @@ function toYouTubeEmbed(url) {
 }
 
 /* ==========================================================================
-   PART A: "CHOOSE YOUR GAMES" MODAL (PS4 Hard Drives)
+   PART A: "CHOOSE YOUR GAMES" MODAL (PS4 & PC Hard Drives)
    ========================================================================== */
 let pickerState = {
   product: null,
   variant: null,
-  capacityGB: 320,
+  platform: "ps4",
+  capacityGB: 290,
   maxGames: 99,
   allGames: [],
   selectedIds: new Set(),
@@ -54,8 +95,8 @@ function ensureGamePickerModalExists() {
         <div class="modal-body">
           <div class="storage-bar-wrap">
             <div class="storage-stats">
-              <span id="storageUsedText">Used 0 GB of 320 GB</span>
-              <span id="storageRemainText" style="color:var(--cyan)">320 GB remaining</span>
+              <span id="storageUsedText">Used 0 GB of 290 GB</span>
+              <span id="storageRemainText" style="color:var(--cyan)">290 GB remaining</span>
             </div>
             <div class="progress-track">
               <div class="progress-fill" id="storageProgressFill"></div>
@@ -119,19 +160,24 @@ async function openGamePickerModal({ product, variant, editingCartItemId = null,
 
   const [productsData, games] = await Promise.all([loadProductsData(), loadGamesData()]);
   const rule = productsData.driveRules?.[variant.label] || {};
-  const availableGames = games.filter(g => g.available === true);
+  const platform = getPlatformForProduct(product);
+  const platformLabel = platform === "pc" ? "PC" : "PS4";
+
+  // Show only games marked available for this specific drive platform
+  const availableGames = games.filter(g => getGameAvailability(g)[platform] === true);
 
   pickerState.product = product;
   pickerState.variant = variant;
-  pickerState.capacityGB = variant.capacityGB || rule.capacityGB || 320;
+  pickerState.platform = platform;
+  pickerState.capacityGB = rule.capacityGB || variant.capacityGB || 290;
   pickerState.maxGames = rule.maxGames || 99;
   pickerState.allGames = availableGames;
   pickerState.editingCartItemId = editingCartItemId;
   pickerState.emptyDrive = existingEmptyDrive;
   pickerState.selectedIds = new Set();
 
-  // Pre-populate either existing cart games or pre-selected Games Library items (if they fit)
-  const seedIds = existingGameIds || getPreselectedIds();
+  // Seed existing cart games or platform-specific library pre-selections (if they fit)
+  const seedIds = existingGameIds || getPreselectedIds(platform);
   let runningGB = 0;
   seedIds.forEach(id => {
     const g = availableGames.find(x => x.id === id);
@@ -145,10 +191,13 @@ async function openGamePickerModal({ product, variant, editingCartItemId = null,
   const genres = [...new Set(availableGames.map(g => g.genre))].sort();
   document.getElementById("pickerGenre").innerHTML =
     `<option value="all">All Genres</option>` +
-    genres.map(g => `<option value="${g}">${g}</option>`).join("");
+    genres.map(g => `<option value="${escapeGameHtml(g)}">${escapeGameHtml(g)}</option>`).join("");
 
-  document.getElementById("pickerModalTitle").textContent = `Choose Games — ${variant.label} (${formatPeso(variant.price)})`;
-  document.getElementById("pickerModalSub").textContent = `Select the games you want pre-installed on your PS4 drive.`;
+  document.getElementById("pickerModalTitle").textContent =
+    `Choose ${platformLabel} Games — ${variant.label} (${formatPeso(variant.price)})`;
+  document.getElementById("pickerModalSub").textContent =
+    `Showing games available for ${platformLabel} external drives.`;
+  document.getElementById("pickerSearch").value = "";
   document.getElementById("emptyDriveToggle").checked = pickerState.emptyDrive;
   document.getElementById("confirmPickerBtn").innerHTML = editingCartItemId
     ? `<i class="fa-solid fa-check"></i> Save Changes`
@@ -176,12 +225,13 @@ function updatePickerUI() {
   const cap = pickerState.capacityGB;
   const remain = Math.max(0, cap - used);
   const pct = Math.min(100, (used / cap) * 100);
+  const platformLabel = pickerState.platform === "pc" ? "PC" : "PS4";
 
   document.getElementById("storageUsedText").textContent = `Used ${used} GB of ${cap} GB`;
   document.getElementById("storageRemainText").textContent = `${remain} GB remaining`;
   document.getElementById("storageProgressFill").style.width = `${pct}%`;
   document.getElementById("maxGamesHint").textContent =
-    `Selected: ${pickerState.selectedIds.size} / Max ${pickerState.maxGames} games for ${pickerState.variant.label}`;
+    `${platformLabel} Selection: ${pickerState.selectedIds.size} / Max ${pickerState.maxGames} games for ${pickerState.variant.label}`;
   document.getElementById("pickerSelectionCount").textContent = pickerState.emptyDrive
     ? "Empty drive selected (0 games)"
     : `${pickerState.selectedIds.size} game(s) • ${used} GB used`;
@@ -206,6 +256,11 @@ function renderPickerGrid() {
   if (sort === "size-desc") list.sort((a, b) => b.sizeGB - a.sizeGB);
   if (sort === "newest") list.sort((a, b) => (b.addedDate || "").localeCompare(a.addedDate || ""));
 
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1 / -1; text-align:center; padding:1.5rem 0;">No games match your filter for this platform.</p>`;
+    return;
+  }
+
   const used = getUsedGB();
 
   grid.innerHTML = list.map(g => {
@@ -215,21 +270,21 @@ function renderPickerGrid() {
     const disabled = pickerState.emptyDrive || exceedsSpace || exceedsMax;
 
     return `
-      <div class="game-card ${isSelected ? 'selected' : ''} ${disabled ? 'unavailable' : ''}" data-game-id="${g.id}">
+      <div class="game-card ${isSelected ? "selected" : ""} ${disabled ? "unavailable" : ""}" data-game-id="${escapeGameHtml(g.id)}">
         <div class="game-cover-wrap">
-          <img src="${g.cover}" alt="${g.title}" loading="lazy">
+          <img src="${escapeGameHtml(g.cover)}" alt="${escapeGameHtml(g.title)}" loading="lazy">
           <div class="game-badges">
-            ${g.isNew ? '<span class="tag tag-new">New</span>' : ''}
-            ${g.isPopular ? '<span class="tag tag-popular">Popular</span>' : ''}
+            ${g.isNew ? '<span class="tag tag-new">New</span>' : ""}
+            ${g.isPopular ? '<span class="tag tag-popular">Popular</span>' : ""}
           </div>
-          <input type="checkbox" ${isSelected ? 'checked' : ''} ${disabled ? 'disabled' : ''}
+          <input type="checkbox" ${isSelected ? "checked" : ""} ${disabled ? "disabled" : ""}
             style="position:absolute; top:8px; right:8px; width:20px; height:20px; accent-color:var(--green); pointer-events:none;">
         </div>
         <div class="game-info">
-          <div class="game-title">${g.title}</div>
+          <div class="game-title">${escapeGameHtml(g.title)}</div>
           <div class="game-meta">
-            <span>${g.genre}</span>
-            <span class="game-size">${g.sizeGB} GB</span>
+            <span>${escapeGameHtml(g.genre)}</span>
+            <span class="game-size">${Number(g.sizeGB)} GB</span>
           </div>
         </div>
       </div>
@@ -282,10 +337,12 @@ function confirmGameSelection() {
       variantLabel: pickerState.variant.label,
       price: pickerState.variant.price,
       capacityGB: pickerState.capacityGB,
+      platform: pickerState.platform,
+      requiresGameSelection: Boolean(pickerState.product.requiresGameSelection),
       selectedGames: chosenGames,
       emptyDrive: pickerState.emptyDrive
     });
-    savePreselectedIds([]); // Clear library pre-selections after adding
+    savePreselectedIds(pickerState.platform, []);
   }
   closeGamePickerModal();
 }
@@ -299,23 +356,33 @@ async function initGamesLibraryPage() {
 
   const games = await loadGamesData();
   const searchEl = document.getElementById("libSearch");
+  const platformEl = document.getElementById("libPlatform");
   const genreEl = document.getElementById("libGenre");
   const sortEl = document.getElementById("libSort");
 
-  // Populate genres
   const genres = [...new Set(games.map(g => g.genre))].sort();
-  genreEl.innerHTML = `<option value="all">All Genres</option>` + genres.map(g => `<option value="${g}">${g}</option>`).join("");
+  genreEl.innerHTML =
+    `<option value="all">All Genres</option>` +
+    genres.map(g => `<option value="${escapeGameHtml(g)}">${escapeGameHtml(g)}</option>`).join("");
 
   function renderLibrary() {
     const q = searchEl.value.toLowerCase();
+    const platformFilter = platformEl ? platformEl.value : "all";
     const genre = genreEl.value;
     const sort = sortEl.value;
-    const preselected = getPreselectedIds();
+    const prePS4 = getPreselectedIds("ps4");
+    const prePC = getPreselectedIds("pc");
 
     let list = games.filter(g => {
+      const avail = getGameAvailability(g);
       const matchText = g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q);
       const matchGenre = genre === "all" || g.genre === genre;
-      return matchText && matchGenre;
+      const matchPlatform =
+        platformFilter === "all" ||
+        (platformFilter === "ps4" && avail.ps4) ||
+        (platformFilter === "pc" && avail.pc) ||
+        (platformFilter === "both" && avail.ps4 && avail.pc);
+      return matchText && matchGenre && matchPlatform;
     });
 
     if (sort === "newest") list.sort((a, b) => (b.addedDate || "").localeCompare(a.addedDate || ""));
@@ -323,25 +390,38 @@ async function initGamesLibraryPage() {
     if (sort === "size-desc") list.sort((a, b) => b.sizeGB - a.sizeGB);
     if (sort === "az") list.sort((a, b) => a.title.localeCompare(b.title));
 
-    grid.innerHTML = list.map(g => `
-      <div class="game-card ${!g.available ? 'unavailable' : ''} ${preselected.includes(g.id) ? 'selected' : ''}" data-game-id="${g.id}">
-        <div class="game-cover-wrap">
-          <img src="${g.cover}" alt="${g.title}" loading="lazy">
-          <div class="game-badges">
-            ${!g.available ? '<span class="tag tag-unavail">Unavailable</span>' : ''}
-            ${g.isNew ? '<span class="tag tag-new">New</span>' : ''}
-            ${g.isPopular ? '<span class="tag tag-popular">Popular</span>' : ''}
+    if (!list.length) {
+      grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1 / -1; text-align:center; padding:2rem 0;">No games found for this filter.</p>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(g => {
+      const avail = getGameAvailability(g);
+      const isAnyAvailable = avail.ps4 || avail.pc;
+      const isSelected = prePS4.includes(g.id) || prePC.includes(g.id);
+
+      return `
+        <div class="game-card ${!isAnyAvailable ? "unavailable" : ""} ${isSelected ? "selected" : ""}" data-game-id="${escapeGameHtml(g.id)}">
+          <div class="game-cover-wrap">
+            <img src="${escapeGameHtml(g.cover)}" alt="${escapeGameHtml(g.title)}" loading="lazy">
+            <div class="game-badges">
+              ${!isAnyAvailable ? '<span class="tag tag-unavail">Unavailable</span>' : ""}
+              ${avail.ps4 ? '<span class="tag tag-ps4">PS4</span>' : ""}
+              ${avail.pc ? '<span class="tag tag-pc">PC</span>' : ""}
+              ${g.isNew ? '<span class="tag tag-new">New</span>' : ""}
+              ${g.isPopular ? '<span class="tag tag-popular">Popular</span>' : ""}
+            </div>
+          </div>
+          <div class="game-info">
+            <div class="game-title">${escapeGameHtml(g.title)}</div>
+            <div class="game-meta">
+              <span>${escapeGameHtml(g.genre)}</span>
+              <span class="game-size">${Number(g.sizeGB)} GB</span>
+            </div>
           </div>
         </div>
-        <div class="game-info">
-          <div class="game-title">${g.title}</div>
-          <div class="game-meta">
-            <span>${g.genre}</span>
-            <span class="game-size">${g.sizeGB} GB</span>
-          </div>
-        </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
 
     grid.querySelectorAll(".game-card").forEach(card => {
       card.addEventListener("click", () => {
@@ -352,6 +432,7 @@ async function initGamesLibraryPage() {
   }
 
   searchEl.addEventListener("input", renderLibrary);
+  if (platformEl) platformEl.addEventListener("change", renderLibrary);
   genreEl.addEventListener("change", renderLibrary);
   sortEl.addEventListener("change", renderLibrary);
   renderLibrary();
@@ -361,55 +442,86 @@ function openGameDetailModal(game, onUpdateCallback) {
   const modal = document.getElementById("gameDetailModal");
   const body = document.getElementById("gameDetailBody");
   const title = document.getElementById("gameDetailTitle");
-  const selectBtn = document.getElementById("selectForDriveBtn");
+  const actions = document.getElementById("detailModalActions");
+  const avail = getGameAvailability(game);
 
   title.textContent = game.title;
   const embedUrl = toYouTubeEmbed(game.trailer);
 
   body.innerHTML = `
     <div class="grid-2" style="align-items:start;">
-      <img src="${game.cover}" alt="${game.title}" style="border-radius:12px; width:100%; max-height:360px; object-fit:cover;">
+      <img src="${escapeGameHtml(game.cover)}" alt="${escapeGameHtml(game.title)}" style="border-radius:12px; width:100%; max-height:360px; object-fit:cover;">
       <div>
         <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
-          <span class="tag tag-new">${game.genre}</span>
-          <span class="tag tag-popular">${game.sizeGB} GB</span>
-          ${!game.available ? '<span class="tag tag-unavail">Currently Unavailable</span>' : ''}
+          <span class="tag tag-new">${escapeGameHtml(game.genre)}</span>
+          <span class="tag tag-popular">${Number(game.sizeGB)} GB</span>
+          ${avail.ps4 ? '<span class="tag tag-ps4">Available on PS4</span>' : ""}
+          ${avail.pc ? '<span class="tag tag-pc">Available on PC</span>' : ""}
+          ${!avail.ps4 && !avail.pc ? '<span class="tag tag-unavail">Currently Unavailable</span>' : ""}
         </div>
-        <p style="color:var(--text-muted); margin-bottom:1rem;">${game.description}</p>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">${escapeGameHtml(game.description)}</p>
         ${game.screenshots && game.screenshots.length ? `
           <h4 style="margin-bottom:0.5rem; font-family:var(--font-sub);">Screenshots</h4>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
-            ${game.screenshots.map(s => `<img src="${s}" alt="Screenshot" style="border-radius:8px;">`).join("")}
+            ${game.screenshots.map(s => `<img src="${escapeGameHtml(s)}" alt="Screenshot" style="border-radius:8px;">`).join("")}
           </div>
-        ` : ''}
+        ` : ""}
       </div>
     </div>
     ${embedUrl ? `
       <h4 style="margin-top:1.25rem; font-family:var(--font-sub);">Official Trailer</h4>
       <div class="video-wrap">
-        <iframe src="${embedUrl}" title="${game.title} Trailer" allowfullscreen></iframe>
+        <iframe src="${escapeGameHtml(embedUrl)}" title="${escapeGameHtml(game.title)} Trailer" allowfullscreen></iframe>
       </div>
-    ` : ''}
+    ` : ""}
   `;
 
-  selectBtn.disabled = !game.available;
-  selectBtn.onclick = () => {
-    const current = getPreselectedIds();
-    if (!current.includes(game.id)) current.push(game.id);
-    savePreselectedIds(current);
-    showToast(`"${game.title}" saved for your Hard Drive! Redirecting...`);
-    modal.classList.remove("open");
-    if (onUpdateCallback) onUpdateCallback();
-    setTimeout(() => { window.location.href = "hard-drives.html"; }, 900);
-  };
+  actions.innerHTML = "";
+
+  function makeSelectBtn(platform, label, btnClass) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `btn ${btnClass} btn-sm`;
+    btn.innerHTML = `<i class="fa-solid fa-hard-drive"></i> ${label}`;
+    btn.addEventListener("click", () => {
+      const current = getPreselectedIds(platform);
+      if (!current.includes(game.id)) current.push(game.id);
+      savePreselectedIds(platform, current);
+      showToast(`"${game.title}" saved for your ${platform.toUpperCase()} Drive!`);
+      modal.classList.remove("open");
+      body.innerHTML = "";
+      if (onUpdateCallback) onUpdateCallback();
+      setTimeout(() => { window.location.href = `hard-drives.html?platform=${platform}`; }, 700);
+    });
+    return btn;
+  }
+
+  if (avail.ps4) actions.appendChild(makeSelectBtn("ps4", "Select for PS4 Drive", "btn-primary"));
+  if (avail.pc) actions.appendChild(makeSelectBtn("pc", "Select for PC Drive", "btn-magenta"));
+
+  if (!avail.ps4 && !avail.pc) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-outline btn-sm";
+    btn.disabled = true;
+    btn.textContent = "Currently Unavailable";
+    actions.appendChild(btn);
+  }
 
   modal.classList.add("open");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initGamesLibraryPage();
+  const detailModal = document.getElementById("gameDetailModal");
   document.getElementById("closeDetailModalBtn")?.addEventListener("click", () => {
-    document.getElementById("gameDetailModal").classList.remove("open");
-    document.getElementById("gameDetailBody").innerHTML = ""; // Stop YouTube playback
+    detailModal.classList.remove("open");
+    document.getElementById("gameDetailBody").innerHTML = "";
+  });
+  detailModal?.addEventListener("click", (e) => {
+    if (e.target === detailModal) {
+      detailModal.classList.remove("open");
+      document.getElementById("gameDetailBody").innerHTML = "";
+    }
   });
 });

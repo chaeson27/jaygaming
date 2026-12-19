@@ -1,19 +1,19 @@
 {
   "driveRules": {
     "320GB": {
-      "capacityGB": 320,
+      "capacityGB": 290,
       "maxGames": 10
     },
     "500GB": {
-      "capacityGB": 500,
+      "capacityGB": 455,
       "maxGames": 16
     },
     "1TB": {
-      "capacityGB": 1000,
+      "capacityGB": 930,
       "maxGames": 32
     },
     "2TB": {
-      "capacityGB": 2000,
+      "capacityGB": 1900,
       "maxGames": 65
     }
   },

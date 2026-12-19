@@ -43,7 +43,7 @@
           </span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
-          <a href="index.html" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> Live Preview</a>
+          <a href="games-library.html?preview=1" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> Live Preview</a>
           <button type="button" class="btn btn-outline btn-sm" id="resetDraftsBtn" style="border-color:var(--red); color:var(--red);">Reset Drafts</button>
         </div>
       </div>
@@ -78,13 +78,17 @@
         <div class="controls-bar">
           <input type="text" class="input" id="adminGameSearch" placeholder="Search games by title or genre...">
           <select class="select" id="adminGameStatusFilter">
-            <option value="all">All Status</option>
-            <option value="visible">Visible Only</option>
-            <option value="hidden">Hidden Only</option>
+            <option value="all">All Platforms</option>
+            <option value="ps4">PS4 Available</option>
+            <option value="pc">PC Available</option>
+            <option value="both">Both PS4 & PC</option>
+            <option value="hidden">Unavailable (Hidden)</option>
           </select>
           <button type="button" class="btn btn-primary" id="addNewGameBtn"><i class="fa-solid fa-plus"></i> Add Game</button>
-          <button type="button" class="btn btn-outline btn-sm" id="bulkEnableBtn">Bulk Show</button>
-          <button type="button" class="btn btn-outline btn-sm" id="bulkDisableBtn">Bulk Hide</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bulkPs4OnBtn">PS4 On</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bulkPs4OffBtn">PS4 Off</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bulkPcOnBtn">PC On</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bulkPcOffBtn">PC Off</button>
         </div>
         <div class="table-wrap">
           <table class="admin-table">
@@ -95,7 +99,7 @@
                 <th>Title & Tags</th>
                 <th>Genre</th>
                 <th>Size</th>
-                <th>Status</th>
+                <th>Platforms</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -123,7 +127,7 @@
       <!-- TAB 3: DRIVE RULES -->
       <section class="tab-panel" id="tabRules">
         <p style="color:var(--text-muted); margin-bottom:1rem;">
-          Set the total capacity (GB) and maximum game count allowed per drive size label (matching variant labels like <code>320GB</code>, <code>500GB</code>, <code>1TB</code>, <code>2TB</code>).
+          Set the usable capacity (GB) and maximum game count allowed per drive size label (matching variant labels like <code>320GB</code>, <code>500GB</code>, <code>1TB</code>, <code>2TB</code>).
         </p>
         <div id="adminRulesContainer"></div>
 
@@ -131,7 +135,7 @@
           <h3 style="margin-bottom:0.75rem; font-size:1.05rem;"><i class="fa-solid fa-plus neon-text"></i> Add New Drive Size Rule</h3>
           <div class="rule-add-grid">
             <input type="text" class="input" id="newRuleSize" placeholder="Size Label (e.g. 4TB)">
-            <input type="number" class="input" id="newRuleCap" min="1" placeholder="Capacity in GB (e.g. 4000)">
+            <input type="number" class="input" id="newRuleCap" min="1" placeholder="Capacity in GB (e.g. 3700)">
             <input type="number" class="input" id="newRuleMax" min="1" placeholder="Max Games (e.g. 120)">
             <button type="button" class="btn btn-primary" id="addRuleBtn"><i class="fa-solid fa-plus"></i> Add Rule</button>
           </div>
@@ -144,7 +148,7 @@
           <h3 style="margin-bottom:0.5rem;">Import Games from CSV / Excel</h3>
           <p style="color:var(--text-muted); margin-bottom:1rem;">
             In Excel or Google Sheets, use these columns in Row 1, then export as <strong>.CSV</strong>:<br>
-            <code>title,genre,sizeGB,cover,description,trailer,available,isNew,isPopular</code>
+            <code>title,genre,sizeGB,cover,description,trailer,availablePS4,availablePC,isNew,isPopular</code>
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
             <input type="file" id="csvFileInput" accept=".csv" class="input">
@@ -158,11 +162,11 @@
         <div class="card">
           <h3 style="margin-bottom:0.75rem;">How to Update Your Live Website</h3>
           <ol style="padding-left:1.25rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.6rem;">
-            <li>Use <strong>Games Manager</strong> to add, edit, hide, or delete games. Put cover files in <code>images/covers/</code> and use relative paths with no leading slash (e.g. <code>images/covers/rdr2cover.jpg</code>).</li>
-            <li>Use <strong>Products Manager</strong> to add, edit, or delete products, swap product images (stored in <code>images/products/</code>), mark items In Stock / Sold Out, feature them on Home, or add/remove size variants and prices (₱).</li>
-            <li>Click <strong>Live Preview</strong> to check the storefront in a new tab using your browser's saved draft.</li>
+            <li>Use <strong>Games Manager</strong> to add, edit, delete, or toggle <strong>PS4</strong> and <strong>PC</strong> availability per game.</li>
+            <li>Use <strong>Products Manager</strong> to add, edit, or delete products, update images (stored in <code>images/products/</code>), mark items In Stock / Sold Out, or adjust prices (₱).</li>
+            <li>Click <strong>Live Preview</strong> to test your browser's saved draft.</li>
             <li>Click <strong>Download games.json</strong> and/or <strong>Download products.json</strong>, then replace the old files inside your project's <code>data/</code> folder.</li>
-            <li>Upload the updated <code>data/</code> JSON files (plus any new images inside <code>images/</code>) to your GitHub repository so all visitors see the changes.</li>
+            <li>Upload the updated <code>data/</code> files (plus any new images inside <code>images/</code>) to GitHub so every visitor sees the changes.</li>
           </ol>
         </div>
       </section>
@@ -217,7 +221,8 @@
           <textarea class="textarea" id="gfDesc" rows="2" placeholder="Short summary shown in the Games Library modal..."></textarea>
         </div>
         <div style="display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:1.2rem;">
-          <label class="check-label"><input type="checkbox" id="gfAvailable" checked> Available (Visible)</label>
+          <label class="check-label"><input type="checkbox" id="gfAvailPS4" checked> Available on PS4</label>
+          <label class="check-label"><input type="checkbox" id="gfAvailPC" checked> Available on PC</label>
           <label class="check-label"><input type="checkbox" id="gfNew"> Tag: New</label>
           <label class="check-label"><input type="checkbox" id="gfPopular"> Tag: Popular</label>
         </div>
@@ -246,10 +251,10 @@
           <div class="form-group">
             <label for="pfCategory">Category (Page) *</label>
             <select class="select" id="pfCategory" required>
-              <option value="ps4-drives">PS4 Hard Drives (hard-drives.html)</option>
-              <option value="pc-drives">PC External Drives (pc-drives.html)</option>
-              <option value="jailbreak">PS4 Jailbreak (jailbreak.html)</option>
-              <option value="consoles">Consoles (consoles.html)</option>
+              <option value="ps4-drives">PS4 Hard Drives</option>
+              <option value="pc-drives">PC External Drives</option>
+              <option value="jailbreak">PS4 Jailbreak</option>
+              <option value="consoles">Consoles (PS4 / PS5)</option>
             </select>
           </div>
         </div>

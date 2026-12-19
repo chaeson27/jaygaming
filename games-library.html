@@ -19,8 +19,14 @@
   </header>
 
   <main class="container">
-    <div class="controls-bar">
+        <div class="controls-bar">
       <input type="text" class="input" id="libSearch" placeholder="Search games by title or genre...">
+      <select class="select" id="libPlatform">
+        <option value="all">All Platforms</option>
+        <option value="ps4">PS4 Games</option>
+        <option value="pc">PC Games</option>
+        <option value="both">PS4 & PC (Both)</option>
+      </select>
       <select class="select" id="libGenre"><option value="all">All Genres</option></select>
       <select class="select" id="libSort">
         <option value="newest">Sort: Newest</option>
@@ -28,7 +34,7 @@
         <option value="size-asc">Size: Smallest First</option>
         <option value="size-desc">Size: Largest First</option>
       </select>
-    </div>
+ </div>
 
     <div class="games-grid" id="libraryGamesGrid"></div>
   </main>
@@ -43,10 +49,8 @@
       <div class="modal-body" id="gameDetailBody"></div>
       <div class="modal-footer">
         <span style="color:var(--text-muted); font-size:0.88rem;">Want this pre-installed on a drive?</span>
-        <button type="button" class="btn btn-primary" id="selectForDriveBtn">
-          <i class="fa-solid fa-hard-drive"></i> Select for my hard drive
-        </button>
-      </div>
+        <div class="detail-actions" id="detailModalActions"></div>
+     </div>
     </div>
   </div>
 
