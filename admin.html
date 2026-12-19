@@ -16,10 +16,10 @@
     <div class="login-box">
       <i class="fa-solid fa-user-shield neon-text" style="font-size:2.5rem; margin-bottom:0.75rem;"></i>
       <h2>Jay Gaming Admin</h2>
-      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.35rem;">Visual Editor for Games & Products</p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.35rem;">Visual Editor for Products & Games</p>
 
       <div class="security-note">
-        <strong>Security Note:</strong> Because this is a static website (no backend server), this password is only a basic deterrent against casual visitors. Never store private customer data here.
+        <strong>Security Note:</strong> Because this is a static website (no backend server), this password is only a basic deterrent against casual visitors. Do not reuse an important password or store private customer data here.
       </div>
 
       <form id="adminLoginForm">
@@ -36,7 +36,12 @@
   <div id="adminDashboard" style="display:none;">
     <div class="admin-topbar">
       <div class="container admin-topbar-inner">
-        <div class="brand-logo"><i class="fa-solid fa-sliders"></i> JAY GAMING <span class="neon-text">ADMIN</span></div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div class="brand-logo"><i class="fa-solid fa-sliders"></i> JAY GAMING <span class="neon-text">ADMIN</span></div>
+          <span class="draft-badge" id="draftStatusBadge" style="display:none;">
+            <i class="fa-solid fa-circle-dot"></i> Unsaved Preview Drafts
+          </span>
+        </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
           <a href="index.html" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i> Live Preview</a>
           <button type="button" class="btn btn-outline btn-sm" id="resetDraftsBtn" style="border-color:var(--red); color:var(--red);">Reset Drafts</button>
@@ -49,27 +54,34 @@
       <div class="download-banner">
         <div>
           <h3 style="margin-bottom:0.25rem;">Ready to Publish Your Edits?</h3>
-          <p style="color:var(--text-muted); font-size:0.9rem;">Edits are saved automatically for live preview. Download the JSON files below and replace them in your <code>/data/</code> folder.</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;">
+            Changes save automatically to your browser for Live Preview. Download the updated JSON files below and replace the originals inside your <code>data/</code> folder before uploading to GitHub.
+          </p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-          <button type="button" class="btn btn-primary" id="downloadGamesBtn"><i class="fa-solid fa-download"></i> Download updated games.json</button>
-          <button type="button" class="btn btn-magenta" id="downloadProductsBtn"><i class="fa-solid fa-download"></i> Download updated products.json</button>
+          <button type="button" class="btn btn-primary" id="downloadGamesBtn"><i class="fa-solid fa-download"></i> Download games.json</button>
+          <button type="button" class="btn btn-magenta" id="downloadProductsBtn"><i class="fa-solid fa-download"></i> Download products.json</button>
         </div>
       </div>
 
       <!-- TABS -->
       <div class="admin-tabs">
-        <button class="tab-btn active" data-tab="tabGames"><i class="fa-solid fa-gamepad"></i> Games Manager</button>
-        <button class="tab-btn" data-tab="tabProducts"><i class="fa-solid fa-tags"></i> Products & Prices</button>
-        <button class="tab-btn" data-tab="tabRules"><i class="fa-solid fa-hard-drive"></i> Drive Rules</button>
-        <button class="tab-btn" data-tab="tabBulk"><i class="fa-solid fa-file-csv"></i> Bulk CSV Import</button>
-        <button class="tab-btn" data-tab="tabGuide"><i class="fa-solid fa-book"></i> Quick Guide</button>
+        <button type="button" class="tab-btn active" data-tab="tabGames"><i class="fa-solid fa-gamepad"></i> Games Manager</button>
+        <button type="button" class="tab-btn" data-tab="tabProducts"><i class="fa-solid fa-tags"></i> Products Manager</button>
+        <button type="button" class="tab-btn" data-tab="tabRules"><i class="fa-solid fa-hard-drive"></i> Drive Rules</button>
+        <button type="button" class="tab-btn" data-tab="tabBulk"><i class="fa-solid fa-file-csv"></i> Bulk CSV Import</button>
+        <button type="button" class="tab-btn" data-tab="tabGuide"><i class="fa-solid fa-book"></i> Quick Guide</button>
       </div>
 
       <!-- TAB 1: GAMES MANAGER -->
       <section class="tab-panel active" id="tabGames">
         <div class="controls-bar">
-          <input type="text" class="input" id="adminGameSearch" placeholder="Search games...">
+          <input type="text" class="input" id="adminGameSearch" placeholder="Search games by title or genre...">
+          <select class="select" id="adminGameStatusFilter">
+            <option value="all">All Status</option>
+            <option value="visible">Visible Only</option>
+            <option value="hidden">Hidden Only</option>
+          </select>
           <button type="button" class="btn btn-primary" id="addNewGameBtn"><i class="fa-solid fa-plus"></i> Add Game</button>
           <button type="button" class="btn btn-outline btn-sm" id="bulkEnableBtn">Bulk Show</button>
           <button type="button" class="btn btn-outline btn-sm" id="bulkDisableBtn">Bulk Hide</button>
@@ -78,7 +90,7 @@
           <table class="admin-table">
             <thead>
               <tr>
-                <th>✓</th>
+                <th><input type="checkbox" id="selectAllGamesCb" title="Select all shown games"></th>
                 <th>Cover</th>
                 <th>Title & Tags</th>
                 <th>Genre</th>
@@ -94,13 +106,36 @@
 
       <!-- TAB 2: PRODUCTS MANAGER -->
       <section class="tab-panel" id="tabProducts">
-        <div id="adminProductsContainer"></div>
+        <div class="controls-bar">
+          <input type="text" class="input" id="adminProductSearch" placeholder="Search products by name or condition...">
+          <select class="select" id="adminProductCategoryFilter">
+            <option value="all">All Categories</option>
+            <option value="ps4-drives">PS4 Hard Drives</option>
+            <option value="pc-drives">PC External Drives</option>
+            <option value="jailbreak">PS4 Jailbreak</option>
+            <option value="consoles">Consoles (PS4 / PS5)</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="addNewProductBtn"><i class="fa-solid fa-plus"></i> Add Product</button>
+        </div>
+        <div id="adminProductsContainer" class="admin-products-list"></div>
       </section>
 
       <!-- TAB 3: DRIVE RULES -->
       <section class="tab-panel" id="tabRules">
-        <p style="color:var(--text-muted); margin-bottom:1rem;">Set maximum capacity and optional max game count per drive size.</p>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">
+          Set the total capacity (GB) and maximum game count allowed per drive size label (matching variant labels like <code>320GB</code>, <code>500GB</code>, <code>1TB</code>, <code>2TB</code>).
+        </p>
         <div id="adminRulesContainer"></div>
+
+        <div class="card" style="margin-top:1.25rem;">
+          <h3 style="margin-bottom:0.75rem; font-size:1.05rem;"><i class="fa-solid fa-plus neon-text"></i> Add New Drive Size Rule</h3>
+          <div class="rule-add-grid">
+            <input type="text" class="input" id="newRuleSize" placeholder="Size Label (e.g. 4TB)">
+            <input type="number" class="input" id="newRuleCap" min="1" placeholder="Capacity in GB (e.g. 4000)">
+            <input type="number" class="input" id="newRuleMax" min="1" placeholder="Max Games (e.g. 120)">
+            <button type="button" class="btn btn-primary" id="addRuleBtn"><i class="fa-solid fa-plus"></i> Add Rule</button>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 4: BULK CSV IMPORT -->
@@ -108,7 +143,7 @@
         <div class="card">
           <h3 style="margin-bottom:0.5rem;">Import Games from CSV / Excel</h3>
           <p style="color:var(--text-muted); margin-bottom:1rem;">
-            In Excel or Google Sheets, use these exact columns in Row 1, then export as <strong>.CSV</strong>:<br>
+            In Excel or Google Sheets, use these columns in Row 1, then export as <strong>.CSV</strong>:<br>
             <code>title,genre,sizeGB,cover,description,trailer,available,isNew,isPopular</code>
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
@@ -123,11 +158,11 @@
         <div class="card">
           <h3 style="margin-bottom:0.75rem;">How to Update Your Live Website</h3>
           <ol style="padding-left:1.25rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.6rem;">
-            <li>Edit your prices, stock, or game list using the tabs above.</li>
-            <li>Click <strong>Live Preview</strong> at the top right to see your changes immediately on the storefront.</li>
-            <li>Click <strong>Download updated games.json</strong> and/or <strong>Download updated products.json</strong>.</li>
-            <li>Move the downloaded file(s) into your project's <code>/data/</code> folder, replacing the old ones.</li>
-            <li>Push to GitHub (or drag-and-drop to Netlify) to publish live for all customers!</li>
+            <li>Use <strong>Games Manager</strong> to add, edit, hide, or delete games. Put cover files in <code>images/covers/</code> and use relative paths with no leading slash (e.g. <code>images/covers/rdr2cover.jpg</code>).</li>
+            <li>Use <strong>Products Manager</strong> to add, edit, or delete products, swap product images (stored in <code>images/products/</code>), mark items In Stock / Sold Out, feature them on Home, or add/remove size variants and prices (₱).</li>
+            <li>Click <strong>Live Preview</strong> to check the storefront in a new tab using your browser's saved draft.</li>
+            <li>Click <strong>Download games.json</strong> and/or <strong>Download products.json</strong>, then replace the old files inside your project's <code>data/</code> folder.</li>
+            <li>Upload the updated <code>data/</code> JSON files (plus any new images inside <code>images/</code>) to your GitHub repository so all visitors see the changes.</li>
           </ol>
         </div>
       </section>
@@ -136,29 +171,141 @@
 
   <!-- ADD / EDIT GAME MODAL -->
   <div class="modal-backdrop" id="adminGameModal">
-    <div class="modal" style="max-width:650px;">
+    <div class="modal" style="max-width:680px;">
       <div class="modal-header">
         <h3 id="gameFormTitle">Add New Game</h3>
-        <button type="button" class="modal-close" id="closeAdminGameModal">&times;</button>
+        <button type="button" class="modal-close" id="closeAdminGameModal" aria-label="Close">&times;</button>
       </div>
       <form id="adminGameForm" class="modal-body">
         <div class="grid-2">
-          <div class="form-group"><label>Game Title *</label><input class="input" id="gfTitle" required></div>
-          <div class="form-group"><label>Genre *</label><input class="input" id="gfGenre" required placeholder="e.g. Open World, Sports"></div>
+          <div class="form-group">
+            <label for="gfTitle">Game Title *</label>
+            <input class="input" id="gfTitle" required placeholder="e.g. Grand Theft Auto V">
+          </div>
+          <div class="form-group">
+            <label for="gfGenre">Genre *</label>
+            <input class="input" id="gfGenre" required placeholder="e.g. Open World, Sports">
+          </div>
         </div>
+
         <div class="grid-2">
-          <div class="form-group"><label>File Size (GB) *</label><input class="input" type="number" id="gfSize" required></div>
-          <div class="form-group"><label>Cover Image Path *</label><input class="input" id="gfCover" required placeholder="images/covers/game.jpg"></div>
+          <div class="form-group">
+            <label for="gfSize">File Size (GB) *</label>
+            <input class="input" type="number" min="1" step="0.1" id="gfSize" required placeholder="e.g. 72">
+          </div>
+          <div class="form-group">
+            <label for="gfCover">Cover Image Path *</label>
+            <input class="input" id="gfCover" required placeholder="images/covers/game.jpg">
+          </div>
         </div>
-        <div class="form-group"><label>YouTube Trailer URL</label><input class="input" id="gfTrailer" placeholder="https://www.youtube.com/watch?v=..."></div>
-        <div class="form-group"><label>Screenshots (comma-separated paths/URLs)</label><input class="input" id="gfScreenshots"></div>
-        <div class="form-group"><label>Description</label><textarea class="textarea" id="gfDesc" rows="2"></textarea></div>
+
+        <div class="modal-preview-wrap">
+          <img id="gfCoverPreview" class="modal-preview-img" src="https://placehold.co/120x160/12121f/00f3ff?text=Preview" alt="Cover preview">
+          <small style="color:var(--text-muted);">Live preview. Keep filenames lowercase and match the extension inside <code>images/covers/</code> exactly.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="gfTrailer">YouTube Trailer URL</label>
+          <input class="input" id="gfTrailer" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+        <div class="form-group">
+          <label for="gfScreenshots">Screenshots (comma-separated paths or URLs)</label>
+          <input class="input" id="gfScreenshots" placeholder="images/covers/shot1.jpg, images/covers/shot2.jpg">
+        </div>
+        <div class="form-group">
+          <label for="gfDesc">Description</label>
+          <textarea class="textarea" id="gfDesc" rows="2" placeholder="Short summary shown in the Games Library modal..."></textarea>
+        </div>
         <div style="display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:1.2rem;">
-          <label><input type="checkbox" id="gfAvailable" checked> Available (Visible)</label>
-          <label><input type="checkbox" id="gfNew"> Tag: New</label>
-          <label><input type="checkbox" id="gfPopular"> Tag: Popular</label>
+          <label class="check-label"><input type="checkbox" id="gfAvailable" checked> Available (Visible)</label>
+          <label class="check-label"><input type="checkbox" id="gfNew"> Tag: New</label>
+          <label class="check-label"><input type="checkbox" id="gfPopular"> Tag: Popular</label>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Save Game</button>
+
+        <div style="display:flex; gap:0.75rem; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" id="cancelAdminGameBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Game</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div class="modal-backdrop" id="adminProductModal">
+    <div class="modal" style="max-width:760px;">
+      <div class="modal-header">
+        <h3 id="productFormTitle">Add New Product</h3>
+        <button type="button" class="modal-close" id="closeAdminProductModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="adminProductForm" class="modal-body">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="pfName">Product Name *</label>
+            <input class="input" id="pfName" required placeholder="e.g. PS4 Slim 1TB Jailbroken">
+          </div>
+          <div class="form-group">
+            <label for="pfCategory">Category (Page) *</label>
+            <select class="select" id="pfCategory" required>
+              <option value="ps4-drives">PS4 Hard Drives (hard-drives.html)</option>
+              <option value="pc-drives">PC External Drives (pc-drives.html)</option>
+              <option value="jailbreak">PS4 Jailbreak (jailbreak.html)</option>
+              <option value="consoles">Consoles (consoles.html)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group" id="pfConsoleTypeWrap" style="display:none;">
+            <label for="pfConsoleType">Console Section</label>
+            <select class="select" id="pfConsoleType">
+              <option value="PS4">PlayStation 4</option>
+              <option value="PS5">PlayStation 5</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pfCondition">Condition / Subtitle</label>
+            <input class="input" id="pfCondition" placeholder="e.g. Pre-owned • 9.5/10 Mint">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pfImage">Product Image Path or URL *</label>
+          <input class="input" id="pfImage" required placeholder="images/products/ps4-slim.jpg">
+        </div>
+
+        <div class="modal-preview-wrap">
+          <img id="pfImagePreview" class="modal-preview-img-wide" src="https://placehold.co/240x150/12121f/ff007f?text=Preview" alt="Product preview">
+          <small style="color:var(--text-muted);">Recommended ratio: 16:10 (e.g. <code>800×500px</code>). Save local photos inside <code>images/products/</code>.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="pfDesc">Description</label>
+          <textarea class="textarea" id="pfDesc" rows="2" placeholder="What's included, warranty, specs..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+          <label class="check-label"><input type="checkbox" id="pfInStock" checked> In Stock</label>
+          <label class="check-label"><input type="checkbox" id="pfFeatured"> Feature on Home Page</label>
+          <label class="check-label"><input type="checkbox" id="pfRequiresGames"> Open "Choose Your Games" modal</label>
+        </div>
+
+        <div class="variants-editor-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <div>
+              <h4 style="font-family:var(--font-sub); color:var(--cyan); font-size:1.05rem;">Sizes / Options & Prices (₱)</h4>
+              <small style="color:var(--text-muted);">Add at least 1 option. Put Capacity (GB) only for hard drives.</small>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="addVariantRowBtn">
+              <i class="fa-solid fa-plus"></i> Add Option
+            </button>
+          </div>
+          <div id="pfVariantsContainer"></div>
+        </div>
+
+        <div style="display:flex; gap:0.75rem; justify-content:flex-end; margin-top:1.25rem;">
+          <button type="button" class="btn btn-outline" id="cancelAdminProductBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Product</button>
+        </div>
       </form>
     </div>
   </div>
