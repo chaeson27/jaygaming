@@ -26,32 +26,32 @@
       "requiresGameSelection": true,
       "inStock": true,
       "condition": "Brand New Enclosure / 100% Health Drive",
-      "image": "https://placehold.co/600x400/12121f/00f3ff?text=PS4+External+HDD",
+      "image": "images/products/hdd.jpg",
       "description": "Plug-and-play USB 3.0 external hard drive for Jailbroken PS4. Tested 100% Sentinel health with free game installation!",
       "variants": [
         {
           "label": "320GB",
           "price": 700,
-          "capacityGB": 320,
-          "inStock": true
+          "inStock": true,
+          "capacityGB": 320
         },
         {
           "label": "500GB",
           "price": 1400,
-          "capacityGB": 500,
-          "inStock": true
+          "inStock": true,
+          "capacityGB": 500
         },
         {
           "label": "1TB",
           "price": 2500,
-          "capacityGB": 1000,
-          "inStock": true
+          "inStock": true,
+          "capacityGB": 1000
         },
         {
           "label": "2TB",
           "price": 4200,
-          "capacityGB": 2000,
-          "inStock": false
+          "inStock": false,
+          "capacityGB": 2000
         }
       ]
     },
@@ -63,7 +63,7 @@
       "requiresGameSelection": false,
       "inStock": true,
       "condition": "Brand New Enclosure / 100% Health Drive",
-      "image": "https://placehold.co/600x400/12121f/ff007f?text=PC+External+Drive",
+      "image": "images/products/hdd.jpg",
       "description": "High-speed USB 3.0 external drive pre-loaded with top AAA PC games or formatted clean for your Steam/Epic library. Ready to play!",
       "variants": [
         {
@@ -100,7 +100,7 @@
       "requiresGameSelection": false,
       "inStock": true,
       "condition": "Service + Free Games",
-      "image": "https://placehold.co/600x400/12121f/9d00ff?text=PS4+Jailbreak+Service",
+      "image": "images/products/jb.jpg",
       "description": "Safe, clean GoldHEN setup for PS4 Phat, Slim, and Pro on firmware 14.02 or lower. Includes activator dongle/USB setup and full walkthrough.",
       "variants": [
         {
@@ -125,7 +125,7 @@
       "requiresGameSelection": true,
       "inStock": false,
       "condition": "Pre-owned • 9.5/10 Mint • Deep Cleaned",
-      "image": "https://placehold.co/600x400/12121f/00f3ff?text=PS4+Slim+500GB",
+      "image": "images/products/ps4slim.jpg",
       "description": "Freshly repasted & deep cleaned. Jailbroken comes with 1 original DualShock 4 controller, HDMI cable, power cord, and 7-day replacement warranty. For Standard units, prices may vary depending on bundles.",
       "variants": [
         {
@@ -171,12 +171,11 @@
       "id": "ps4-pro-1tb",
       "name": "PlayStation 4 Pro 1TB (4K Ready)",
       "category": "consoles",
-      "consoleType": "PS4",
       "featured": false,
       "requiresGameSelection": false,
       "inStock": true,
       "condition": "Pre-owned • 9/10 Good • Thermal Repasted",
-      "image": "https://placehold.co/600x400/12121f/00f3ff?text=PS4+Pro+1TB",
+      "image": "images/products/ps4pro.jpg",
       "description": "Smooth 4K/60fps performance for heavy AAA titles. Includes 1 DualShock 4, complete cables, and stress-test video before shipping.",
       "variants": [
         {
@@ -189,7 +188,8 @@
           "price": 13500,
           "inStock": false
         }
-      ]
+      ],
+      "consoleType": "PS4"
     },
     {
       "id": "ps5-slim-disc",
@@ -199,7 +199,7 @@
       "requiresGameSelection": false,
       "inStock": true,
       "condition": "Brand New / Sealed (Asian Variant)",
-      "image": "https://placehold.co/600x400/12121f/ff007f?text=PS5+Slim+Disc+1TB",
+      "image": "images/products/ps5slim.jpg",
       "description": "Ultra-fast SSD, ray tracing, and haptic DualSense controller. Play both PS5 and PS4 physical discs.",
       "variants": [
         {
@@ -225,7 +225,7 @@
       "requiresGameSelection": false,
       "inStock": false,
       "condition": "Pre-owned • 9.5/10 Like New",
-      "image": "https://placehold.co/600x400/12121f/9d00ff?text=PS5+Digital+825GB",
+      "image": "images/products/ps5phat.jpg",
       "description": "Clean unit with original box, DualSense controller, stand, and HDMI 2.1 cable. Currently restocking — message us to reserve!",
       "variants": [
         {

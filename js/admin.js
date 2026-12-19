@@ -795,6 +795,29 @@ function downloadJSON(filename, dataObj) {
 
 on("downloadGamesBtn", "click", () => downloadJSON("games.json", adminGames));
 on("downloadProductsBtn", "click", () => downloadJSON("products.json", adminProductsData));
+async function copyJSON(label, dataObj) {
+  const text = JSON.stringify(dataObj, null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    adminToast(`Copied ${label}! Paste into data/${label} in VS Code.`);
+  } catch {
+    const w = window.open("", "_blank", "width=720,height=600");
+    if (w) {
+      w.document.title = label;
+      const pre = w.document.createElement("pre");
+      pre.style.cssText = "white-space:pre-wrap; padding:16px; background:#0d0d18; color:#e6ecff; font-family:monospace;";
+      pre.textContent = text;
+      w.document.body.style.margin = "0";
+      w.document.body.appendChild(pre);
+      adminToast(`Opened ${label} — press Ctrl+A then Ctrl+C.`);
+    } else {
+      adminToast("Clipboard blocked. Allow pop-ups or use F12 Console copy.");
+    }
+  }
+}
+
+on("copyGamesBtn", "click", () => copyJSON("games.json", adminGames));
+on("copyProductsBtn", "click", () => copyJSON("products.json", adminProductsData));
 
 on("resetDraftsBtn", "click", () => {
   if (!confirm("Discard local preview edits and reload original data/*.json files?")) return;
