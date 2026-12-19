@@ -1,5 +1,19 @@
 [
   {
+    "id": "g-nba-2k26-syf0",
+    "title": "NBA 2K26",
+    "cover": "images/covers/nba2k26cover.jpg",
+    "description": "NBA 2K26 on PS4 is a basketball simulation game developed by Visual Concepts and published by 2K, featuring updated NBA and WNBA rosters, refined gameplay controls, and classic single-player and multiplayer modes.",
+    "screenshots": [],
+    "trailer": "https://youtu.be/zY1dEu7nGKc?si=7wxOQYe0bHRc9Jgs",
+    "genre": "Sports",
+    "sizeGB": 120,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-19"
+  },
+  {
     "id": "g-rdr2",
     "title": "Red Dead Redemption 2",
     "cover": "images/covers/rdr2cover.jpg",
