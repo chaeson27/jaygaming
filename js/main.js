@@ -7,10 +7,9 @@
 // EDIT YOUR CONTACT DETAILS HERE (Updates all Messenger/Viber/WhatsApp links!)
 const STORE_CONFIG = {
   storeName: "Jay Gaming",
-  messengerUsername: "jaygamingph",     // e.g. m.me/jaygamingph
-  whatsappNumber: "639171234567",       // Country code 63 + number, no + or spaces
-  viberNumber: "+639171234567",
-  phoneDisplay: "0917-123-4567",
+  messengerUsername: "chaesonnn",     // e.g. m.me/jaygamingph
+  whatsappNumber: "+639454820994",       // Country code 63 + number, no + or spaces
+  phoneDisplay: "0924-100-4665",
   serviceArea: "Nationwide Shipping (J&T / LBC) & Local Meetups (PH)"
 };
 

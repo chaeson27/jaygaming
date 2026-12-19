@@ -48,6 +48,20 @@
   gap: 1rem;
 }
 
+.draft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 193, 7, 0.14);
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  color: #ffd54f;
+  font-family: var(--font-sub);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
 .admin-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -117,6 +131,7 @@
   height: 54px;
   object-fit: cover;
   border-radius: 4px;
+  background: #0b0b15;
 }
 
 .download-banner {
@@ -132,24 +147,163 @@
   gap: 1rem;
 }
 
-.product-edit-card {
+/* ---------- Products Manager Cards ---------- */
+.admin-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-product-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
+  padding: 1.15rem;
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 1.15rem;
+  align-items: start;
 }
 
-.variant-row {
+.admin-prod-thumb {
+  width: 140px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0b0b15;
+  border: 1px solid var(--border-subtle);
+}
+
+.admin-prod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.admin-variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.variant-chip {
+  background: #18182d;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-sub);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.variant-chip.out {
+  opacity: 0.45;
+  border-color: var(--red);
+  text-decoration: line-through;
+}
+
+.admin-prod-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 130px;
+}
+
+/* ---------- Modal Previews & Variant Rows ---------- */
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.modal-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #141425;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.modal-preview-img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #090912;
+}
+
+.modal-preview-img-wide {
+  width: 120px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #090912;
+}
+
+.variants-editor-box {
+  background: #141425;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.variant-edit-row {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr auto;
-  gap: 0.6rem;
+  grid-template-columns: 1.3fr 0.9fr 0.85fr auto auto;
+  gap: 0.55rem;
   align-items: center;
   margin-bottom: 0.6rem;
 }
 
-@media (max-width: 700px) {
-  .variant-row {
+.rule-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.rule-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.rule-add-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  gap: 0.65rem;
+}
+
+@media (max-width: 768px) {
+  .admin-product-card {
+    grid-template-columns: 1fr;
+  }
+  .admin-prod-thumb {
+    width: 100%;
+    max-width: 260px;
+  }
+  .admin-prod-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .variant-edit-row {
     grid-template-columns: 1fr 1fr;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .rule-add-grid {
+    grid-template-columns: 1fr;
   }
 }
