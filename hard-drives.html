@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PS4 Hard Drives | Jay Gaming PH</title>
+  <title>PS4 & PC Game Drives | Jay Gaming PH</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -13,20 +13,36 @@
 
   <header class="page-header">
     <div class="container">
-      <h1 class="section-title"><i class="fa-solid fa-hard-drive neon-text"></i> PS4 Pre-Loaded Hard Drives</h1>
-      <p class="section-subtitle">Select your drive size (320GB – 2TB) and click <strong>Pick Games & Add</strong> to customize your game lineup with our live storage meter!</p>
+      <h1 class="section-title"><i class="fa-solid fa-hard-drive neon-text"></i> Pre-Loaded Game Drives</h1>
+      <p class="section-subtitle">Select your platform below to view capacities, prices, and game options.</p>
+
+      <!-- PLATFORM SELECTOR (PS4 vs PC) -->
+      <div class="platform-switcher" role="tablist" aria-label="Choose Drive Platform">
+        <button type="button" class="platform-tab active" data-platform="ps4">
+          <i class="fa-solid fa-gamepad"></i>
+          <div>
+            <strong>PS4 Game Drive</strong>
+            <small>Jailbroken PS4 (FW 14.02 or lower)</small>
+          </div>
+        </button>
+
+        <button type="button" class="platform-tab" data-platform="pc">
+          <i class="fa-solid fa-desktop"></i>
+          <div>
+            <strong>PC Game Drive</strong>
+            <small>Windows PC & Laptop Plug & Play</small>
+          </div>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="grid-2" id="ps4DrivesGrid"></div>
+    <!-- Dynamic Platform Guide Banner -->
+    <div class="card platform-note" id="platformInfoBox" style="margin-bottom:1.5rem;"></div>
 
-    <div class="card" style="margin-top:2rem;">
-      <h3 style="margin-bottom:0.5rem;"><i class="fa-solid fa-circle-info neon-text"></i> Paano Pumili ng Games?</h3>
-      <p style="color:var(--text-muted);">1. Pick your preferred capacity (320GB, 500GB, 1TB, or 2TB).<br>
-      2. Click <strong>Pick Games & Add</strong> to open the game selector.<br>
-      3. Watch the live GB storage bar as you check titles — or select "No games, empty drive" if you just need storage.</p>
-    </div>
+    <!-- Dynamic Drive Cards (PS4 or PC) -->
+    <div class="grid-2" id="gameDrivesGrid"></div>
   </main>
 
   <div id="site-footer"></div>
@@ -37,8 +53,38 @@
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
       const data = await loadProductsData();
-      const items = data.products.filter(p => p.category === "ps4-drives");
-      renderProductCards("ps4DrivesGrid", items);
+      const infoBox = document.getElementById("platformInfoBox");
+      const tabs = document.querySelectorAll(".platform-tab");
+
+      const platformConfig = {
+        ps4: {
+          category: "ps4-drives",
+          note: `<i class="fa-solid fa-circle-info neon-text"></i> <strong>PS4 Game Drive:</strong> Works on Jailbroken PS4 (FW 14.02 or lower). Choose your capacity below, then click <strong>Pick Games & Add</strong> to select your games with our live storage meter.`
+        },
+        pc: {
+          category: "pc-drives",
+          note: `<i class="fa-solid fa-circle-info magenta-text"></i> <strong>PC Game Drive:</strong> High-speed USB 3.0 external drive for Windows laptops and desktops. Pre-loaded and tested—no overnight downloads needed!`
+        }
+      };
+
+      function switchPlatform(platform) {
+        const mode = platform === "pc" ? "pc" : "ps4";
+        const cfg = platformConfig[mode];
+
+        tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.platform === mode));
+        infoBox.innerHTML = cfg.note;
+
+        const matchingDrives = data.products.filter(p => p.category === cfg.category);
+        renderProductCards("gameDrivesGrid", matchingDrives);
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => switchPlatform(tab.dataset.platform));
+      });
+
+      // Supports opening directly to PC via hard-drives.html?platform=pc
+      const urlPlatform = new URLSearchParams(window.location.search).get("platform");
+      switchPlatform(urlPlatform === "pc" ? "pc" : "ps4");
     });
   </script>
 </body>

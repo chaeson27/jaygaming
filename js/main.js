@@ -64,12 +64,11 @@ function renderLayout() {
         </a>
         <ul class="nav-links" id="navLinks">
           <li><a href="index.html" class="${currentPage === 'index.html' ? 'active' : ''}">Home</a></li>
-          <li><a href="hard-drives.html" class="${currentPage === 'hard-drives.html' ? 'active' : ''}">PS4 Drives</a></li>
-          <li><a href="pc-drives.html" class="${currentPage === 'pc-drives.html' ? 'active' : ''}">PC Drives</a></li>
-          <li><a href="jailbreak.html" class="${currentPage === 'jailbreak.html' ? 'active' : ''}">Jailbreak</a></li>
-          <li><a href="consoles.html" class="${currentPage === 'consoles.html' ? 'active' : ''}">Consoles</a></li>
-          <li><a href="games-library.html" class="${currentPage === 'games-library.html' ? 'active' : ''}">Games Library</a></li>
-          <li><a href="contact.html" class="${currentPage === 'contact.html' ? 'active' : ''}">Contact</a></li>
+       <li><a href="hard-drives.html" class="${currentPage === 'hard-drives.html' ? 'active' : ''}">Game Drives</a></li>
+       <li><a href="jailbreak.html" class="${currentPage === 'jailbreak.html' ? 'active' : ''}">Jailbreak</a></li>
+       <li><a href="consoles.html" class="${currentPage === 'consoles.html' ? 'active' : ''}">Consoles</a></li>
+       <li><a href="games-library.html" class="${currentPage === 'games-library.html' ? 'active' : ''}">Games Library</a></li>
+       <li><a href="contact.html" class="${currentPage === 'contact.html' ? 'active' : ''}">Contact</a></li>
         </ul>
         <div class="nav-actions">
           <a href="cart.html" class="cart-btn">
@@ -96,8 +95,7 @@ function renderLayout() {
           <div>
             <h4>Quick Links</h4>
             <ul>
-              <li><a href="hard-drives.html">PS4 Hard Drives</a></li>
-              <li><a href="pc-drives.html">PC External Drives</a></li>
+              <li><a href="hard-drives.html">PS4 & PC Game Drives</a></li>
               <li><a href="jailbreak.html">PS4 Jailbreak Service</a></li>
               <li><a href="games-library.html">Browse Games Library</a></li>
               <li><a href="admin.html">Admin Panel</a></li>
