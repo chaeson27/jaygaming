@@ -1,19 +1,289 @@
 [
   {
+    "id": "g-resident-evil-requiem-9uri",
+    "title": "Resident Evil Requiem",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_720p/cobmj0.webp",
+    "description": "Resident Evil Requiem is the ninth entry in the Resident Evil series. Experience terrifying survival horror with FBI analyst Grace Ashcroft, and dive into pulse-pounding action with legendary agent Leon S. Kennedy. Both of their journeys and unique gameplay styles intertwine into a heart-stopping, emotional experience that will chill you to your core.Show less",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sc10tnu.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sc10tnx.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=9lrThxCoznw&t=1s",
+    "genre": "Horror",
+    "sizeGB": 74,
+    "availablePS4": false,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-resident-evil-7-6qkg",
+    "title": "Resident Evil 7",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_720p/cobtwh.webp",
+    "description": "Resident Evil 7: Biohazard is the first game of the Resident Evil series to switch from 3rd-person to fully 1st-person perspective. A complete refresh of gameplay systems simultaneously propels the survival horror experience to another level. It is as much horror as it is survival, boosting up scare elements and minimizing downright shooting action. The game allows use of Sony's PSVR Headset to play in VR mode.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/ctxtlpyzlo3q5hvshysw.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/r03xsdmmrxyddimojni1.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=h3hvpxSe4h8&t=3s",
+    "genre": "Horror",
+    "sizeGB": 24,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-resident-evil-4-1isx",
+    "title": "Resident Evil 4",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_720p/co6bo0.webp",
+    "description": "Resident Evil 4 is a remake of the 2005 original Resident Evil 4 reimagined for 2023 to bring state-of-the-art survival horror. Resident Evil 4 preserves the essence of the original game, while introducing modernized gameplay, a reimagined storyline,\nand vividly detailed graphics to make this the latest survival horror game where life and death, terror and catharsis intersect.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/scixzd.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sch7rn.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=rcFarJACzx0&t=1s",
+    "genre": "Horror",
+    "sizeGB": 42.1,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-resident-evil-2-rkwh",
+    "title": "Resident Evil 2",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_720p/co1ir3.webp",
+    "description": "Resident Evil 2 is a remake of 1998's Resident Evil 2. The game was not developed with the intent of improving the original, but rather a reimagining of the original story with redesigned maps, characters and story elements. Gameplay mechanics are more similar to Resident Evil 7: Biohazard though with the use of an over-the-shoulder camera.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/cohn1oxcksnuwos6knjz.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/zphoa86shektugz0k8eq.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=xtxJtQa6VSw",
+    "genre": "Horror",
+    "sizeGB": 26,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-gta-trilogy-edition-javo",
+    "title": "GTA: Trilogy Edition",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_720p/co65yx.webp",
+    "description": "Three iconic cities, three epic stories.\n\nPlay the genre-defining classics of the original Grand Theft Auto Trilogy: Grand Theft Auto III, Grand Theft Auto: Vice City, and Grand Theft Auto: San Andreas updated for a new generation, now with across-the-board enhancements including brilliant new lighting and environmental upgrades, with high-resolution textures, increased draw distances, Grand Theft Auto V-style controls and targeting, and much more, bringing these beloved worlds to life with all new levels of detail.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sceso2.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sceso4.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sceso6.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=7x7zr1onxfU",
+    "genre": "Action-Adventure",
+    "sizeGB": 34,
+    "availablePS4": false,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-red-dead-redemption-bv9o",
+    "title": "Red Dead Redemption",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lcv.webp",
+    "description": "A modern-day Western epic, Red Dead Redemption takes John Marston, a relic from the fast-closing time of the gunslinger, through an open world filled with wildlife, mini-games, and shootouts. Marston sets out to hunt down his old gang mates for the government, who have taken away his family. Along his journey, he meets many characters emblematic of the Wild West, heroism, and the new civilization.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/sctl91.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/q7homzi5rjybswimfakb.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=9VG09O3_GRY",
+    "genre": "Action-Adventure",
+    "sizeGB": 13,
+    "availablePS4": false,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-days-gone-6h7p",
+    "title": "Days Gone",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocxd0.webp",
+    "description": "Days Gone is an open-world action-adventure game developed by Bend Studio and published by Sony Interactive Entertainment. Released in April 2019 for PlayStation 4 and later for PC in May 2021, the game is set in a post-apocalyptic world where players control Deacon St. John, a drifter and bounty hunter navigating a landscape overrun by \"Freakers,\" zombie-like creatures created by a global pandemic.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_720p/r5mn9rt7aqvf5nrn8dqq.webp",
+      "https://images.igdb.com/igdb/image/upload/t_720p/kd9mk48xev3eisdev4sz.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=UEtR88gqOVY",
+    "genre": "Action-Adventure",
+    "sizeGB": 60,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-horizon-zero-dawn-4cbd",
+    "title": "Horizon: Zero Dawn",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2una.webp",
+    "description": "Welcome to a vibrant world rich with the beauty of nature – but inhabited by awe-inspiring, highly advanced machines. As a young machine hunter named Aloy, you must unravel the mysteries of this world and find your own destiny.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/o7ehlmbjcvkeeltwreeg.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/gko0jchtb85kbsc1dg9l.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=u4-FCsiF5x4&t=4s",
+    "genre": "Action-Adventure",
+    "sizeGB": 48,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-marvel-s-spider-man-2-yens",
+    "title": "Marvel's Spider-Man 2",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.webp",
+    "description": "Marvel's Spider-Man 2 is an action-adventure game developed by Insomniac Games and published by Sony Interactive Entertainment. Released in October 2023 exclusively for the PlayStation 5, it is a direct sequel to Marvel's Spider-Man (2018) and Marvel's Spider-Man: Miles Morales (2020). The game continues the story of Peter Parker and Miles Morales as they face new challenges and threats in New York City.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/scmwdk.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/scmwdm.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=XrPZSq5YXqc&t=2s",
+    "genre": "Action-Adventure",
+    "sizeGB": 95,
+    "availablePS4": false,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-marvel-s-spider-man-rpjq",
+    "title": "Marvel's Spider-man",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.webp",
+    "description": "Starring the world’s most iconic Super Hero, Spider-Man features the acrobatic abilities, improvisation and web-slinging that the wall-crawler is famous for, while also introducing elements never-before-seen in a Spider-Man game. From traversing with parkour and utilizing the environment, to new combat and blockbuster set pieces, it’s Spider-Man unlike any you’ve played before.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_720p/fmjzieghsgjfks7akhhy.webp",
+      "https://images.igdb.com/igdb/image/upload/t_720p/pegynjc4fge2jzwkqoqi.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=b5-_MvCWSfI&t=1s",
+    "genre": "Action-Adventure",
+    "sizeGB": 67,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": true,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-god-of-war-2018-nun3",
+    "title": "God of War (2018)",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.webp",
+    "description": "God of War is the sequel to God of War III as well as a continuation of the canon God of War chronology. Unlike previous installments, this game focuses on Norse mythology and follows an older and more seasoned Kratos and his son Atreus in the years since the third game. It is in this harsh, unforgiving world that he must fight to survive… and teach his son to do the same.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_1080p/rm35ytrytuka9qkylqyk.webp",
+      "https://images.igdb.com/igdb/image/upload/t_1080p/ywrkjcrbeemmb51flsfj.webp"
+    ],
+    "trailer": "https://www.youtube.com/watch?v=CJ_GCPaKywg&t=38s",
+    "genre": "Action-Adventure",
+    "sizeGB": 47,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": true,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-nba-2k27-inws",
+    "title": "NBA 2K27",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cock4d.webp",
+    "description": "The hustle doesn’t stop and the run never ends in NBA 2K27. Chase greatness around the clock in MyCAREER, MyTEAM, and MyNBA, and make your hoop dreams a reality.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_720p/sc14efa.webp",
+      "https://images.igdb.com/igdb/image/upload/t_720p/sc14ef7.webp"
+    ],
+    "trailer": "https://youtu.be/vQ2jNNbh1TU?si=M8RT7uuW3L2EkeJ4",
+    "genre": "Sports",
+    "sizeGB": 100,
+    "availablePS4": false,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": true,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-the-last-of-us-part-1-gfib",
+    "title": "The Last of Us Part 1",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa1gq.webp",
+    "description": "Experience the emotional storytelling and unforgettable characters of Joel and Ellie in The Last of Us, winner of over 200 Game of the Year awards and now rebuilt for PlayStation 5.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_720p/schcg6.webp",
+      "https://images.igdb.com/igdb/image/upload/t_720p/scq0k5.webp"
+    ],
+    "trailer": "https://youtu.be/LW5NwaUXgIA?si=MLvCOCPC1eN91aDG",
+    "genre": "Action-Adventure",
+    "sizeGB": 100,
+    "availablePS4": false,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": true,
+    "addedDate": "2026-12-20"
+  },
+  {
+    "id": "g-the-witcher-3-wild-hunt-bgyx",
+    "title": "The Witcher 3: Wild Hunt",
+    "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaarl.webp",
+    "description": "Set in a dark fantasy world, the game follows Geralt of Rivia, a monster hunter searching for his adopted daughter, Ciri, while navigating political conflicts and supernatural threats. Gameplay features exploration, combat, character progression, and branching narratives shaped by player choices. Widely acclaimed for its writing, world-building, and depth, it is considered one of the most influential RPGs of its generation.",
+    "screenshots": [
+      "https://images.igdb.com/igdb/image/upload/t_720p/sctj8u.webp",
+      "https://images.igdb.com/igdb/image/upload/t_720p/farvemmmxav0bgt6wx7t.webp"
+    ],
+    "trailer": "https://youtu.be/1-l29HlKkXU?si=Y4r-JiWRLoWZdkHW",
+    "genre": "Action-Adventure",
+    "sizeGB": 60,
+    "availablePS4": true,
+    "availablePC": true,
+    "available": true,
+    "isNew": true,
+    "isPopular": false,
+    "addedDate": "2026-12-20"
+  },
+  {
     "id": "g-nba-2k26-syf0",
     "title": "NBA 2K26",
     "cover": "images/covers/nba2k26cover.jpg",
     "description": "NBA 2K26 on PS4 is a basketball simulation game developed by Visual Concepts and published by 2K, featuring updated NBA and WNBA rosters, refined gameplay controls, and classic single-player and multiplayer modes.",
-    "screenshots": [],
+    "screenshots": [
+      "images/screenshots/nba26.jpg",
+      "images/screenshots/nba262.jpg"
+    ],
     "trailer": "https://youtu.be/zY1dEu7nGKc?si=7wxOQYe0bHRc9Jgs",
     "genre": "Sports",
-    "sizeGB": 120,
+    "sizeGB": 100,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": true,
     "isPopular": false,
-    "addedDate": "2026-12-19",
-    "availablePS4": true,
-    "availablePC": true
+    "addedDate": "2026-12-19"
   },
   {
     "id": "g-rdr2",
@@ -40,17 +310,18 @@
     "cover": "images/covers/gowragnarok.jpg",
     "description": "Embark on a mythic journey with Kratos and Atreus across the Nine Realms as Fimbulwinter closes in.",
     "screenshots": [
-      "https://placehold.co/800x450/0e1a2b/00f3ff?text=GoW+Screenshot+1"
+      "images/screenshots/gowragnarok1.jpg",
+      "images/screenshots/gowragnarok2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=EE-4GvjKcfs",
     "genre": "Action-Adventure",
     "sizeGB": 95,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": true,
-    "addedDate": "2026-02-14",
-    "availablePS4": true,
-    "availablePC": true
+    "addedDate": "2026-02-14"
   },
   {
     "id": "g-gtav",
@@ -58,11 +329,14 @@
     "cover": "images/covers/gta5cover.jpg",
     "description": "Explore Los Santos across three unforgettable protagonists in the ultimate crime sandbox.",
     "screenshots": [
-      "https://placehold.co/800x450/142419/00f3ff?text=GTA+V+Screenshot+1"
+      "images/screenshots/gta51.jpg",
+      "images/screenshots/gta52.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=QkkoHAzjnUs",
     "genre": "Open World",
     "sizeGB": 72,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": true,
@@ -74,11 +348,14 @@
     "cover": "images/covers/spidermanmm.jpg",
     "description": "Master explosive bio-electric venom blasts and web-swing across a snowy New York City.",
     "screenshots": [
-      "https://placehold.co/800x450/260c1a/ff007f?text=Miles+Morales+1"
+      "images/screenshots/spidermanmm1.jpg",
+      "images/screenshots/spidermanmm2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=NTunTURbyUU",
     "genre": "Action-Adventure",
     "sizeGB": 52,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": true,
@@ -90,11 +367,14 @@
     "cover": "images/covers/gotcover.jpg",
     "description": "Forge a new path as Jin Sakai to liberate Tsushima Island. Includes the Iki Island expansion.",
     "screenshots": [
-      "https://placehold.co/800x450/1f1215/ff007f?text=Tsushima+Screenshot+1"
+      "images/screenshots/got1.jpg",
+      "images/screenshots/got2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=iqysmS4lxwQ",
     "genre": "Action-Adventure",
     "sizeGB": 62,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": true,
@@ -106,11 +386,14 @@
     "cover": "images/covers/eldenring.jpg",
     "description": "Rise, Tarnished. Traverse the Lands Between in FromSoftware's Game of the Year dark fantasy RPG.",
     "screenshots": [
-      "https://placehold.co/800x450/1d190f/00f3ff?text=Elden+Ring+1"
+      "images/screenshots/eldenring1.jpg",
+      "images/screenshots/eldenring2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=E3Huy2cdih0",
     "genre": "RPG",
     "sizeGB": 64,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": true,
     "isPopular": true,
@@ -122,11 +405,14 @@
     "cover": "images/covers/nba2k25cover.jpg",
     "description": "Dominate the court with updated rosters, MyCAREER, and MyNBA eras. Solid for barkada couch multiplayer!",
     "screenshots": [
-      "https://placehold.co/800x450/1f1010/ff007f?text=NBA+2K25+1"
+      "images/screenshots/nba251.jpg",
+      "images/screenshots/nba252.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=qx0A921z8mA",
     "genre": "Sports",
-    "sizeGB": 110,
+    "sizeGB": 89.6,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": true,
     "isPopular": true,
@@ -138,11 +424,14 @@
     "cover": "images/covers/re8cover.jpg",
     "description": "Survive a terrifying European village filled with lycans and lords as Ethan Winters searches for his daughter.",
     "screenshots": [
-      "https://placehold.co/800x450/14141c/9d00ff?text=RE+Village+1"
+      "images/screenshots/re81.jpg",
+      "images/screenshots/re82.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=tjfTxFzGh3Q",
     "genre": "Horror",
     "sizeGB": 35,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": false,
@@ -154,11 +443,14 @@
     "cover": "images/covers/sekirocover.jpg",
     "description": "Precision katana parrying and stealth combat set in a brutal Sengoku-era Japan.",
     "screenshots": [
-      "https://placehold.co/800x450/241612/ff007f?text=Sekiro+1"
+      "images/screenshots/sekiro1.jpg",
+      "images/screenshots/sekiro2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=rXMX4YJ7Lks",
     "genre": "Action-Adventure",
     "sizeGB": 18,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": false,
@@ -170,11 +462,14 @@
     "cover": "images/covers/tlou2.jpg",
     "description": "A gripping, emotionally intense survival action masterpiece set five years after the first game.",
     "screenshots": [
-      "https://placehold.co/800x450/101d1a/00f3ff?text=TLOU2+1"
+      "images/screenshots/tlou21.jpg",
+      "images/screenshots/tlou22.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=vhII1qlcZ4E",
     "genre": "Action-Adventure",
     "sizeGB": 82,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": true,
@@ -186,11 +481,14 @@
     "cover": "images/covers/ittakestwocover.jpg",
     "description": "The ultimate split-screen co-op adventure! Perfect pang-bonding with your partner or tropa.",
     "screenshots": [
-      "https://placehold.co/800x450/1c1229/9d00ff?text=It+Takes+Two+1"
+      "images/screenshots/ittakestwo1.jpg",
+      "images/screenshots/ittakestwo2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=ohClxMmNLQQ",
     "genre": "Co-op",
     "sizeGB": 36,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": true,
@@ -202,11 +500,14 @@
     "cover": "images/covers/mk11cover.jpg",
     "description": "All DLC fighters, story expansions, and brutal fatalities included for nonstop local 1v1 matches.",
     "screenshots": [
-      "https://placehold.co/800x450/26180a/ff007f?text=MK11+1"
+      "images/screenshots/mk111.jpg",
+      "images/screenshots/mk112.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=7zwQPJmg-Kg",
     "genre": "Fighting",
     "sizeGB": 85,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": false,
@@ -218,11 +519,14 @@
     "cover": "images/covers/eafccover.jpg",
     "description": "Experience 5v5 Rush mode, updated football kits, and Career Mode upgrades.",
     "screenshots": [
-      "https://placehold.co/800x450/0f2419/00f3ff?text=EA+FC+25+1"
+      "images/screenshots/fc251.jpg",
+      "images/screenshots/eagc252.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=pBM2xyco_Kg",
     "genre": "Sports",
     "sizeGB": 48,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": true,
     "isPopular": false,
@@ -234,11 +538,14 @@
     "cover": "images/covers/hollowknightcover.jpg",
     "description": "Lightweight indie gem! Explore the vast ruined kingdom of Hallownest in this hand-drawn Metroidvania.",
     "screenshots": [
-      "https://placehold.co/800x450/111827/00f3ff?text=Hollow+Knight+1"
+      "images/screenshots/hkvh1.jpg",
+      "images/screenshots/hkvh2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=UAO2urG23S4",
     "genre": "Indie",
     "sizeGB": 8,
+    "availablePS4": true,
+    "availablePC": true,
     "available": true,
     "isNew": false,
     "isPopular": false,
@@ -250,16 +557,17 @@
     "cover": "images/covers/cyberpunkcover.jpg",
     "description": "Open-world futuristic RPG set in Night City. Currently under file re-verification — back soon!",
     "screenshots": [
-      "https://placehold.co/800x450/292408/ff007f?text=Cyberpunk+1"
+      "images/screenshots/cb1.jpg",
+      "images/screenshots/cb2.jpg"
     ],
     "trailer": "https://www.youtube.com/watch?v=8X2kIfS6fb8",
     "genre": "RPG",
     "sizeGB": 98,
+    "availablePS4": false,
+    "availablePC": false,
     "available": false,
     "isNew": false,
     "isPopular": true,
-    "addedDate": "2026-08-08",
-    "availablePS4": false,
-    "availablePC": false
+    "addedDate": "2026-08-08"
   }
 ]
