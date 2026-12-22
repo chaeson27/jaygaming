@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JAY GAMING - GAMES.JS
+   KargaBytes - GAMES.JS
    1. "Choose Your Games" Modal (filters strictly by PS4 or PC availability)
    2. Games Library Page (Platform filter, PS4/PC badges, trailer modal)
    ========================================================================== */

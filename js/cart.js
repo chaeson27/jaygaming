@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JAY GAMING - CART.JS
+   KargaBytes - CART.JS
    Handles localStorage cart persistence, cart page rendering, editing games,
    and generating prefilled Messenger / Viber / WhatsApp order messages.
    ========================================================================== */

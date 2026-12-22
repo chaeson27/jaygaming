@@ -1,12 +1,12 @@
 /* ==========================================================================
-   JAY GAMING - MAIN.JS
+   KargaBytes - MAIN.JS
    Handles store settings, shared header/footer, JSON data loading,
    product card rendering, toast notifications, and scroll animations.
    ========================================================================== */
 
 // EDIT YOUR CONTACT DETAILS HERE (Updates all Messenger/Viber/WhatsApp links!)
 const STORE_CONFIG = {
-  storeName: "Jay Gaming",
+  storeName: "KargaBytes",
   messengerUsername: "chaesonnn",     // e.g. m.me/jaygamingph
   whatsappNumber: "+639454820994",       // Country code 63 + number, no + or spaces
   phoneDisplay: "0924-100-4665",
@@ -75,9 +75,10 @@ function renderLayout() {
   const navHTML = `
     <nav class="navbar">
       <div class="container nav-inner">
-        <a href="index.html" class="brand-logo">
-          <i class="fa-solid fa-gamepad"></i> JAY <span class="neon-text">GAMING</span>
-        </a>
+        <a href="index.html" class="kb-logo-link" aria-label="KargaBytes Gaming Shop Home">
+          <img src="images/kargabytes-logo.png" alt="KargaBytes Gaming Shop Logo" class="kb-logo-img kb-logo-img--compact" />
+          <span class="kb-wordmark">KARGA<span>BYTES</span></span>
+</a>
         <ul class="nav-links" id="navLinks">
           <li><a href="index.html" class="${currentPage === 'index.html' ? 'active' : ''}">Home</a></li>
        <li><a href="hard-drives.html" class="${currentPage === 'hard-drives.html' ? 'active' : ''}">Game Drives</a></li>
@@ -105,7 +106,7 @@ function renderLayout() {
       <div class="container">
         <div class="footer-grid">
           <div>
-            <h4><i class="fa-solid fa-gamepad neon-text"></i> JAY GAMING PH</h4>
+            <h4><i class="fa-solid fa-gamepad neon-text"></i> KargaBytes PH</h4>
             <p>Your trusted Pinoy hub for pre-loaded PS4 & PC external hard drives, clean PS4 jailbreak services, and tested consoles. Sulit, mabilis, at siguradong gumagana!</p>
           </div>
           <div>

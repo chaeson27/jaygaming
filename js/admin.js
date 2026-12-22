@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JAY GAMING - ADMIN.JS
+   KargaBytes - ADMIN.JS
    Full visual editor for products.json and games.json with separate PS4/PC
    game availability, safe event binding, and JSON export.
    ========================================================================== */
